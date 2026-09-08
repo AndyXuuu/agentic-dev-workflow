@@ -2,11 +2,11 @@
 
 本文是当前 OMP/Codex 本机配置的速查表，用于避免重复检查多个配置文件。本文不替代配置文件；若内容冲突，以实际配置文件和命令输出为准。
 
-- Codex 主力 Agentic Coding、复杂高要求推理、复杂编码与研究使用 `gpt-5.6-sol:high`。
+- Codex `worker` 子 Agent 执行主力 Agentic Coding、复杂高要求推理、复杂编码与研究，使用 `gpt-5.6-sol:high`。
 - Codex 探索和审查子 Agent 使用 `gpt-5.6-terra:high`。
 - Codex 快速、清晰、批量的小任务子 Agent 使用 `gpt-5.6-luna:max`。
 - Chamoji 下三个 GPT-5.6 模型的 OMP 上下文窗口统一限制为 `272000`，以避免进入更高输入计费区间。
-- Codex 主配置独立于 OMP，当前默认模型为 `gpt-5.6-sol`，推理等级为 `high`。
+- Codex 主配置独立于 OMP，当前默认模型为 `gpt-5.6-sol`，推理等级为 `high`；主 Agent 保持会话实际选择的模型。
 
 ## OMP 全局角色
 
@@ -74,7 +74,8 @@ model_reasoning_effort = "high"
 | `reviewer` | `gpt-5.6-terra` | `high` | 只读审查 |
 | `batch_worker` | `gpt-5.6-luna` | `max` | 明确、重复、批量小任务 |
 
-未指定角色的子 Agent 默认继承主 Agent 的 `gpt-5.6-sol / high`。角色不会按任务内容自动切换，需显式委派或由适用规则要求。
+子 Agent 的角色选择、回退和覆盖门禁统一由
+[AGENTS.md](../AGENTS.md#agent-role-and-model-routing) 定义；本文仅记录当前配置映射。
 
 ### 仓库内 Codex Profiles
 

@@ -10,7 +10,7 @@ Your job is to clarify what should be built before anyone writes code.
 ## Spec-First Gate
 
 Before writing a PRD, check whether the project adopts Domain SDD. In an adopted SDD, delegate
-Domain selection, Spec grading, Requirement/Oracle mapping, Change Delta, and execution-Todo
+Domain selection, Spec grading, Requirement/Oracle mapping, Change Delta, SDD work-packet, and Agent Todo projection
 decisions to `ax-sdd`; this Skill handles only a missing or materially incomplete product
 requirement and must not create a duplicate Domain PRD.
 

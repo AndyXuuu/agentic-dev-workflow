@@ -139,7 +139,7 @@ load the smallest complete domain context. It defines the document model and edi
 - inspect `sdd/index/domains.json` to match one Domain;
 - read that Domain's Metadata, PRD, SPEC, Logic Flow, Test Flow, Dictionary terms, direct technical
   dependencies, Requirements, and Acceptance Boundaries;
-- update canonical Domain documents directly and keep traceability and projections consistent;
+- for current-state maintenance, update canonical Domain documents and keep traceability and projections consistent; for an active behavior change, keep its plan/tasks/progress in the work packet and update current Artifacts only when the whole change closes;
 - use the project's existing validation commands when the project provides them.
 
 An adopted Domain SDD replaces, rather than duplicates, each previous canonical document inside its
@@ -147,8 +147,12 @@ declared boundary. Migration remains draft until old handwritten copies are reti
 checked generated projections. Source code and runtime evidence remain implementation/evidence.
 
 `ax-sdd` provides no CLI, generator, context command, validator, or bundler. It does not replace
-`$ax-pipeline`, store proposal or task instances, archive implementation history, or claim that
-document inspection proves implementation behavior.
+`$ax-pipeline` or archive implementation history. During an active change, the Git-ignored
+`sdd/work/<change-id>.json` is the single SDD-owned source for the accepted plan, tasks, current
+progress, Change Delta, and reconciliation state; Agent-native Todo is only
+its rebuildable projection. After the complete change is accepted, implemented, reconciled and
+merged back into current Spec/Flow/Test/Traceability, the work packet is deleted. Document
+inspection never proves implementation behavior.
 
 ## Install
 
@@ -203,9 +207,9 @@ domain Skill -> acceptance from the accepted Spec/Test Flow or project contract 
 `$ax-structure-review` remains an optional, explicitly requested structure audit.
 
 For a project that explicitly adopts Domain SDD, use `$ax-sdd` in supporting mode to route a Domain,
-review the current Spec, manage the temporary Change Delta/Todo context, and reconcile the final
-current artifacts. Domain SDD does not provide a validator, generator, CLI, export command, or
-second lifecycle; use the project's existing SDD/projection validation entrypoint when required.
+review the current Spec, create/freeze the SDD work packet, project it to Agent Todo, and reconcile
+the final current artifacts. Domain SDD does not provide a validator, generator, CLI, export command,
+or second lifecycle; use the project's existing SDD/projection validation entrypoint when required.
 
 To generate or refresh a thin project-specific adapter Skill:
 

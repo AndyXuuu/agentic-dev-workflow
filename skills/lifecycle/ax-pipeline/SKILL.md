@@ -1,6 +1,6 @@
 ---
 name: ax-pipeline
-description: 全流程控制器：按风险选择需求、设计、实现、验证和交付路径；不拥有 Domain SDD 的 Spec 分级、Logic Flow、Requirement/Oracle 或执行 Todo 合同。
+description: 全流程控制器：按风险选择需求、设计、实现、验证和交付路径；不拥有 Domain SDD 的 Spec 分级、Logic Flow、Requirement/Oracle、Work Packet 或 Agent Todo 投影合同。
 ---
 
 # Software Engineering Pipeline
@@ -24,14 +24,14 @@ when a compatible registered scaffold exists.
 
 `ax-pipeline` is the lifecycle controller. It decides the path, orders the lifecycle steps, and
 returns the next executable boundary; it does not own Domain Spec grading, Logic Flow semantics,
-Requirement/Oracle mapping, or execution-Todo decomposition.
+Requirement/Oracle mapping, SDD work-packet structure, or Agent Todo projection.
 
 Before requirement or design work, determine whether the target project adopts Domain SDD:
 
 - **No adopted SDD**: locate the project's canonical behavior contract and continue through the
   normal lifecycle without inventing an SDD model.
 - **Adopted SDD**: route Domain selection, Spec acceptance/gap classification, Change Delta,
-  Logic Flow decomposition, temporary Todo creation/freeze, and coverage reconciliation to
+  Logic Flow decomposition, SDD work-packet creation/freeze, Agent Todo projection, and coverage reconciliation to
   `ax-sdd`. Do not reproduce those rules in this Skill or create a second execution packet.
 
 The pipeline consumes the SDD result (`out-of-sdd`, `accepted`, `gap`, or blocked) and controls only the lifecycle
@@ -50,7 +50,7 @@ validation or lifecycle gates whose inputs are unchanged.
 - Do not create duplicate PRD, architecture, Spec, Todo, review, or delivery artifacts.
 
 The detailed current-domain model, Spec grading, Logic Flow ownership, Requirement/Oracle mapping,
-temporary execution Todo contract, freeze/rebuild rules, and SDD close reconciliation belong to
+active SDD work-packet contract, Todo projection rules, freeze/rebuild rules, and SDD close reconciliation belong to
 `ax-sdd` and its `domain-sdd-model` reference.
 
 ## Lifecycle Stages
@@ -64,7 +64,7 @@ The controller advances only the stages required by the selected route:
 5. **Accept** — consume the business Test Flow and Acceptance Oracle owned by `ax-sdd` or the project's canonical contract; do not invoke a code-test planning Skill.
 6. **Review / deliver** — use `ax-review` when the delivery boundary requires it, then report the result and residual risk.
 
-When the project adopts Domain SDD, `ax-sdd` performs its own Domain/Spec/Todo work between Route and Implement. The controller waits for `accepted`, `gap`, blocked, and reconciliation results; it does not define their internal fields or decisions.
+When the project adopts Domain SDD, `ax-sdd` performs its own Domain/Spec/work-packet and Todo-projection work between Route and Implement. The controller waits for `accepted`, `gap`, blocked, and reconciliation results; it does not define their internal fields or decisions.
 
 ## Change Control
 
@@ -74,7 +74,7 @@ When the project adopts Domain SDD, `ax-sdd` performs its own Domain/Spec/Todo w
 
 ## Acceptance Control
 
-- The business Test Flow and Acceptance Oracle are created from the accepted Spec and frozen Todo before implementation when the project adopts Domain SDD.
+- When the project adopts Domain SDD, the target business Test Flow and Acceptance Oracle projection is created in the frozen SDD work packet before implementation; current Artifacts change only when the whole packet closes.
 - Verify observable business outcomes at the narrowest stable boundary; do not derive checks from changed files, methods, helpers, mocks, or implementation branches.
 - Reuse valid acceptance evidence while the business contract and relevant inputs are unchanged.
 - Broaden only when the business boundary, Owner, or explicit project gate requires it.

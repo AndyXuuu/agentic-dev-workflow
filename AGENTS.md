@@ -52,6 +52,9 @@ For a batch or serial operation, the first unexpected failure, non-terminal bloc
 
 ### Agent role and model routing
 
+This routing applies only to subagents. The primary Agent keeps the model and reasoning effort
+selected for its current session; do not switch the primary Agent through this role map.
+
 Use these roles only when delegation is requested or an applicable project/Skill rule requires it.
 Do not create a subagent when coordination cost exceeds the independent work:
 
@@ -60,8 +63,12 @@ Do not create a subagent when coordination cost exceeds the independent work:
 - `reviewer` -> `gpt-5.6-terra / high`: independent read-only correctness, regression, security-boundary and verification-gap review.
 - `batch_worker` -> `gpt-5.6-luna / max`: clear, repetitive, bounded and independently verifiable batch work.
 
-When no role or model is specified, a subagent inherits the parent model and reasoning effort. This
-map guides explicit delegation; it is not an automatic content-based model switch.
+Before every subagent spawn, select exactly one registered role from the delegated outcome and start
+that role explicitly. Use `worker` as the default role for complex implementation or research, but
+still select it explicitly. Parent-model inheritance is a runtime fallback, not an allowed substitute
+for role selection. If no registered role matches, keep the work on the primary Agent or report the
+missing role; do not spawn an untyped subagent. Override a role's model or reasoning effort only when
+the user or an applicable rule explicitly requires it; an override does not replace role selection.
 
 Keep one active critical-path step:
 
@@ -134,9 +141,9 @@ Lifecycle Skills consume this threshold; they must not reproduce or strengthen i
 - Use `ax-sdd` only when the target repository's own `AGENTS.md` explicitly adopts project-level Domain SDD and its existing manifest/index are authoritative. Absence of that project-local adoption is a hard routing boundary: do not initialize or synchronize SDD routing/artifacts there. A project may keep one explicit non-adoption sentence as a standalone guard. Project size does not determine applicability.
 - The Domain Index is the sole Domain navigation graph; select one primary Domain from operation/Owner evidence and register affected Domains only when their owned contract changes. Dictionary and Traceability are supporting lookup roots, not alternate Domain routing graphs. Tied candidates must be resolved before canonical edits. `default_domain` is for explicitly marked read-only initial navigation only. The selected Domain and its smallest sufficient closure control reading scope, not the complete project's SDD coverage.
 - Manifest Artifact `references` form the direct dependency graph; every Artifact in the project-level SDD must be reachable from the Domain Index, Dictionary, or Traceability roots, while asset bytes are loaded only when the task or projection check touches them.
-- Project-level Domain SDD contains the complete current definitions of project behavior, contracts, data, invariants, operational boundaries, declared assets and traceable Acceptance Boundaries—not Proposals, task lists, exploration, rejected alternatives, Agent reasoning, history or generated archives.
+- Project-level Domain SDD current Artifacts contain the complete current definitions of project behavior, contracts, data, invariants, operational boundaries, declared assets and traceable Acceptance Boundaries—not Proposals, task lists, exploration, rejected alternatives, Agent reasoning, history or generated archives. While a change is active, the Git-ignored `sdd/work/<change-id>.json` is the single SDD-owned execution source for its accepted plan, tasks, current progress, Change Delta and reconciliation state; it is not a current Artifact or an archive.
 - Each Requirement has one canonical Domain Owner and must appear in at least one Test Flow owned by that Domain. Migration stays `draft` until every in-scope canonical document/contract/schema/asset has moved to its manifest Owner and former copies are removed, linked or checked projections.
-- Behavior changes stay as ADDED/MODIFIED/REMOVED/RENAMED Delta in lifecycle task context until accepted; the delivery packet atomically merges SDD, implementation, projections and traceability, removes Delta, then runs the target project's SDD validation once. Ordinary SDD content changes do not trigger validator regression, CI simulation, or unrelated project gates.
+- Behavior changes stay as ADDED/MODIFIED/REMOVED/RENAMED Delta in the active SDD work packet until accepted and implemented. Agent-native Todo is a rebuildable one-way projection of that packet, never a second task source. The delivery packet atomically merges SDD, implementation, projections and traceability, removes the work packet, then runs the target project's SDD validation once. No completed task, progress or result record remains in SDD. Ordinary SDD content changes do not trigger validator regression, CI simulation, or unrelated project gates.
 - Use only the target project's existing SDD/projection validation entrypoint. `ax-sdd` must not add project generators, context commands, validators, bundlers, archive formats, CI jobs or installation gates.
 
 ## Fast Path
@@ -165,7 +172,7 @@ Leave Fast Path only when a listed risk is confirmed or material uncertainty rem
 
 For non-Fast-Path work, identify the canonical current behavior contract for the affected Owner
 before implementation. If the project adopts Domain SDD, route Domain selection, Spec grading,
-Requirement/Oracle mapping, Change Delta, Logic Flow decomposition, temporary Todo freeze, and
+Requirement/Oracle mapping, Change Delta, Logic Flow decomposition, SDD work-packet freeze, and
 coverage reconciliation to `ax-sdd`; do not reproduce that SDD model in global rules or lifecycle
 Skills. If the project does not adopt Domain SDD, use its own canonical contract and the normal
 `ax-pipeline` lifecycle.
@@ -220,10 +227,12 @@ During implementation:
 ## Business Acceptance and Verification
 
 业务 Test Flow、Acceptance Oracle 与 Requirement 的关系属于业务契约，项目若采用 Domain SDD，必须由
-`ax-sdd` 在 Spec 接受和执行 Todo 冻结后维护；全局层不再提供代码测试设计、测试计划或测试准入 Skill。
+`ax-sdd` 在 Spec 审核、SDD Work Packet 冻结和 Agent Todo 投影后维护；全局层不再提供代码测试设计、测试计划或测试准入 Skill。
 
 - 业务验收必须来自已接受的 Spec、Requirement、Oracle、Logic Flow 或项目权威契约，不从文件、方法、助手、mock 或实现分支反推。
 - Bug 修复保留修复前后同一条可观察业务失败证据；永久自动化验证不是全局工作流产物，是否维护由项目自身契约和发布门禁决定。
+- 默认不新增只针对某个函数、分支、适配器、实现顺序或内部状态的永久测试、mock、fake、fixture、runner 或校验器。只有它直接表达稳定业务合同、公开接口、数据迁移、安全边界或已确认的历史回归，且现有业务验收入口无法覆盖时，才允许新增最小自动化证据。
+- 不为让聚合门禁变绿而修补与本次业务结果无关的测试或夹具；这类失败记录为独立缺口，除非它证明了本次业务验收失败或直接依赖被破坏。测试/夹具改动明显超过生产实现，或验证时间超过实现关键路径时，必须先收敛到一个可观察业务信号并重新评估其必要性。
 - 默认验证是最窄稳定边界上的业务结果、人工/运行时交互或项目既有契约检查；只有跨 Owner、公开契约、高风险边界或明确项目门禁要求时才扩大。
 - 运行聚合目标前检查包含关系；同一输入上不得重复运行被整体门禁包含的检查。复用输入、环境和模式未变化的有效证据。
 - CI/release 的覆盖率、E2E、审计、构建、打包、部署和环境门禁仍由项目规则或 CI Owner 持有；全局规则不自动调度代码测试套件。

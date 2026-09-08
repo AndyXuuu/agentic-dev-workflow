@@ -11,7 +11,8 @@ Domain 是项目 SDD 的稳定组织、Owner 和导航单位，不是规范覆�
 ## 非目标
 
 - 不复制 OpenSpec 或 Spec Kit 的 CLI、分支、目录编号、阶段命令或工作流状态机。
-- 不保存 Proposal、任务清单、进度、会议记录、Agent 推理、被否决方案或历史快照。
+- Current SDD Artifact 不保存 Proposal、任务清单、进度、会议记录、Agent 推理、被否决方案或历史快照。活动变更在 `sdd/work/<change-id>.json` 保存已接受的 plan、tasks、当前进度、Change Delta 和对账状态；整体完成后删除该工作包，不形成过程或结果档案。
+- 其中 plan 由冻结的 work items、Owner 和依赖顺序表达，progress 由 packet/item 状态表达；这些是可覆盖的活动状态，不是过程日志或完成结果档案。
 - 不逐行复制源码、函数调用图、代码测试实现或偶然缺陷。
 - 不以项目规模、文件数量、单次需求或团队临时分工机械决定是否采用 SDD 或建立 Domain；Domain 拆分必须由真实的独立目的和边界驱动。
 - 不维持旧 SDD Schema、别名、自动迁移器或双写兼容层。
@@ -32,6 +33,8 @@ Domain 是项目 SDD 的稳定组织、Owner 和导航单位，不是规范覆�
 | Requirement | 带稳定 `REQ-*` ID 的当前规范约束；只有一个 canonical Owner。 |
 | Acceptance Boundary | 带稳定 `ORACLE-*` ID、与 Agent 无关的公开通过/失败合同；可保护多个共享判定边界的 Requirement。 |
 | Change Delta | 一次变更相对 current truth 的 ADDED/MODIFIED/REMOVED/RENAMED 差异；不进入 current SDD。 |
+| SDD Work Packet | `sdd/work/<change-id>.json`；活动变更期间唯一的 plan、task、当前进度、Delta 与对账事实源，整体完成并回归 current Artifact 后删除。 |
+| Agent Todo Projection | 从 SDD Work Packet 单向生成的运行时界面；可丢失、可重建，不拥有独立任务状态。 |
 | Architecture overview | Architecture Artifact 内的 Mermaid 非规范投影；只压缩系统边界、Owner、依赖方向和外部副作用，不能拥有新的 Requirement。 |
 | Flow overview | Logic Flow Artifact 内的 Mermaid 非规范投影；每个 `FLOW-*` 恰有一个可搜索节点，并与同文件 Main flow 表格保持相同主顺序。 |
 
@@ -44,6 +47,8 @@ sdd/
 ├── manifest.json
 ├── index/
 │   └── domains.json
+├── work/
+│   └── <change-id>.json
 ├── domains/
 │   └── <domain-id>/
 │       ├── domain.json
@@ -71,8 +76,9 @@ sdd/
 - Each Domain must own PRD, SPEC, at least one Logic Flow Artifact and at least one Test Flow Artifact. The project SDD is complete at the project level even when one small project uses a single Domain.
 - `contracts/`, `data/`, `architecture/`, `operations/`, `quality/` save cross-Domain or precise technical contracts.
 - `acceptance/` saves public Acceptance Boundaries; `assets/` saves non-derivable fixed bytes.
-- Empty technical directories may exist without registration; all ordinary files must be registered in the manifest.
-- `proposal`、`task`、`plan`、`history`、`archive`、`source` 和 `src` 路径段禁止出现在 SDD。
+- Empty technical directories may exist without registration; all ordinary files outside `work/` must be registered in the manifest. Work packets must never appear in `artifacts` or Manifest `references`.
+- `proposal`、`task`、`plan`、`history`、`archive`、`source` 和 `src` 路径段禁止出现在 current SDD Artifact；`work/<change-id>.json` 是唯一允许的活动执行工作包路径，不进入 Manifest Artifact 图。
+- `work/` 可为空或不存在；其中只能保存活动 packet，不得保存 completed、history、archive、报告或按步骤累积的日志。项目必须把 `sdd/work/` 设为 Git 忽略路径，使 packet 跨 Agent 回合保留在专属工作空间，但不进入提交历史。
 - 不建立 `diagrams/`、`flows/` 或图索引；Mermaid 源码必须与其投影的 Architecture/Logic Flow 规范同文件。PNG、SVG、截图或外部白板只能是发布展示物，不能成为 SDD current truth。
 
 ## Manifest 合同
@@ -408,22 +414,98 @@ affected_domains: [<domain-id>, ...]
 closure: <actual files/artifacts read>
 requirements: [REQ-...]
 oracles: [ORACLE-...]
-todo: required | not-required | frozen
+work_id: <change-id> | null
+work_status: not-required | draft | frozen | executing | blocked | ready-to-merge
 blockers: <exact missing source or human decision>
 ```
 
 `accepted` 只表示 current Spec、Owner、Oracle、Logic Flow 和直接依赖足以执行；不代表实现、项目门禁或发布已经通过。`gap` 必须给出缺失的 canonical source、Requirement、Oracle、Owner 或边界；`blocked` 必须给出冲突和所需人工决定。`ax-pipeline` 只消费该结果，不重建 SDD 路由或 Todo 合同。
 
+## SDD Work Packet 与 Agent Todo 投影
+
+`sdd/work/<change-id>.json` 是活动变更的唯一任务事实源，不是 current Artifact。它可以保存执行所需的 plan、tasks、当前进度、Change Delta、冻结输入、依赖关系、对账状态与最小验收证据引用。Agent-native Todo 只从 work items 单向投影：可丢失、可重建，不得反向写回或成为独立完成证据。
+
+Work packet 的最小合同：
+
+```json
+{
+  "schema_version": 1,
+  "id": "CHANGE-CONTENT-001",
+  "status": "frozen",
+  "classification": "S1",
+  "primary_domain": "content",
+  "affected_domains": [],
+  "baseline": {
+    "artifacts": {
+      "DOMAIN-CONTENT-SPEC": "sha256:<digest>"
+    }
+  },
+  "delta": [
+    {
+      "operation": "MODIFIED",
+      "artifact": "DOMAIN-CONTENT-SPEC",
+      "subject": "REQ-CONTENT-001",
+      "statement": "Accepted target behavior"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "TEST-CONTENT-001",
+      "journey": "Read content detail",
+      "requirements": ["REQ-CONTENT-001"],
+      "flows": ["FLOW-CONTENT-001"],
+      "oracles": ["ORACLE-CONTENT-001"],
+      "observable_checks": ["The accepted result is observable"],
+      "boundary_cases": [],
+      "evidence_layer": "focused"
+    }
+  ],
+  "items": [
+    {
+      "id": "ITEM-CONTENT-001",
+      "status": "pending",
+      "owner": "content",
+      "result": "Observable result",
+      "flow": "FLOW-CONTENT-001",
+      "requirements": ["REQ-CONTENT-001"],
+      "oracles": ["ORACLE-CONTENT-001"],
+      "depends_on": [],
+      "affected": {
+        "artifacts": ["CONTRACT-CONTENT-API"],
+        "implementation": ["content HTTP provider"],
+        "projections": []
+      },
+      "done_when": ["ORACLE-CONTENT-001 passes"],
+      "evidence": []
+    }
+  ]
+}
+```
+
+约束：
+
+- 任务进入已采用的 SDD 后，`ax-sdd` 先创建 `draft` packet 保存 Change Delta；Spec 审核通过前不得生成可执行 items。`gap` 可保留 draft Delta 和精确 blockers，但不得用 work item 填补。
+- 每个 item 必须绑定一个主要 Owner、一个 Flow 或更低层可观察结果、至少一个 Requirement 和 Oracle、依赖及完成条件；这些 ID 必须解析到 current Artifact 或 packet 内已接受的 Delta/acceptance，依赖图必须无环。
+- Packet `status` 只允许 `draft`、`frozen`、`executing`、`blocked`、`ready-to-merge`；item `status` 只允许 `pending`、`in-progress`、`blocked`、`done`。`draft` 不得投影为可执行 Todo，`ready-to-merge` 要求全部 item 为 `done` 且每个 Oracle 都有 `passed` 证据引用。
+- `baseline.artifacts` 保存冻结闭包内 canonical Artifact 字节的 SHA-256；任一摘要变化都会阻塞 packet，直到受影响 Delta/items 重新审核并冻结。
+- `delta[].operation` 只允许 `ADDED`、`MODIFIED`、`REMOVED`、`RENAMED`；每条 Delta 必须用 `artifact` 指向最终接收它的 canonical Artifact。目标 Test Flow 在 `acceptance` 中暂存，交付前不写入 current Test Flow。
+- 新增或修改的 Requirement、Flow、Oracle 或技术合同必须在 Delta/acceptance 中有足以审核和回归的完整定义；work item 只引用这些定义，不替代它们。
+- Agent Todo 对 packet 的投影必须保持 item ID 与依赖；运行时不支持 `blocked` 等状态时只做最接近的展示，并保留 packet 中的权威状态，不得降级 SDD 状态合同。
+- 冻结后 Agent-native Todo 由 `id`、`result`、`status` 和依赖顺序生成；Todo 丢失时从 packet 重建，冲突时以 packet 覆盖。
+- Item 状态先写入 packet，再刷新 Agent Todo；Agent Todo 的创建、完成或删除不得单独改变 packet。
+- Spec、Owner、Contract/Data、权限、安全、迁移或不可行性发生 material 变化时，受影响 item 标记 `blocked`，更新批准的 Delta 后局部重建并重新冻结。
+- Packet 全部 item 完成且 Oracle 通过前，不得修改 current Artifact；`evidence` 条目只保存 `oracle`、`result`（`passed` 或 `failed`）和项目拥有的 `source` 引用，不保存执行日志或结果档案。
+
 ## Change Delta
 
-Change Delta 属于 `ax-pipeline`、PR/Issue 或默认搜索空间之外的临时任务上下文，不属于 current SDD。业务 Test Flow 若描述尚未实现的目标行为，也必须留在该临时上下文；只有对应 Spec、实现、projection、traceability 和 Acceptance Oracle 一并完成后，才可合并为 current Artifact。允许操作：
+Change Delta 属于活动 SDD Work Packet，不属于 current Artifact。业务 Test Flow 若描述尚未实现的目标行为，也必须留在 work packet 的 Delta/投影中；只有对应 Spec、实现、projection、traceability 和 Acceptance Oracle 一并完成后，才可合并为 current Artifact。允许操作：
 
 - `ADDED`
 - `MODIFIED`
 - `REMOVED`
 - `RENAMED`
 
-行为不变的重构可以省略规格 delta。行为变化先在任务上下文确认 Delta、primary/affected Domain 和 canonical Owner；不得把尚未实现或未接受的目标单独提交为 current truth。实现发现可以回改需求和设计，不设置不可返回阶段门。交付包必须原子地完成规范、实现、projection、traceability 和验证；交付前把已接受 Delta 合并到唯一 current Artifact，删除临时 Delta，只运行一次项目 SDD 验证入口。普通 SDD 内容变化不触发校验器回归、CI 模拟或其他项目门禁；仅模型/校验器实现变化运行其 focused 回归。
+行为不变的重构可以省略规格 delta。行为变化先在 work packet 中确认 Delta、primary/affected Domain 和 canonical Owner；不得把尚未实现或未接受的目标单独提交为 current truth。实现发现可以回改需求和设计，不设置不可返回阶段门。交付包必须原子地完成规范、实现、projection、traceability 和验证；交付前把已接受 Delta 合并到唯一 current Artifact，执行 Requirement ↔ work item ↔ Oracle 对账，删除 `sdd/work/<change-id>.json` 后只运行一次项目 SDD 验证入口。普通 SDD 内容变化不触发校验器回归、CI 模拟或其他项目门禁；仅模型/校验器实现变化运行其 focused 回归。
 
 ## Current 完整性
 
@@ -431,6 +513,7 @@ Change Delta 属于 `ax-pipeline`、PR/Issue 或默认搜索空间之外的临�
 
 - manifest/Profile/字段/kind/path/status；
 - 文件全部登记且无 symlink/越界/禁止目录；
+- `work/` 被 Git 忽略、未进入 Manifest 图，且只含符合合同的活动 packet；
 - Manifest `references` 合法、无环且所有 Artifact 从导航根可达；
 - Domain Index、Domain Metadata、父子/依赖图；
 - PRD/SPEC/Logic/Test 必需章节；
@@ -441,7 +524,7 @@ Change Delta 属于 `ax-pipeline`、PR/Issue 或默认搜索空间之外的临�
 - 唯一 canonical Owner；
 - Asset 摘要、来源和许可证。
 
-`draft` 允许模板占位内容，但不能作为当前系统事实被采用。`current` 必须满足：全部 Artifact 为 `current`，且没有 TODO/TBD/FIXME、未决假设、过程材料或隐藏源码依赖。这是一套文档完整性规则，不是第二个验证流程。
+`draft` 允许模板占位内容，但不能作为当前系统事实被采用。`current` 必须满足：全部 Artifact 为 `current`，且没有 TODO/TBD/FIXME、未决假设、过程材料或隐藏源码依赖；活动 work packet 不影响 current 完整性，但对应变更交付前必须完成并删除。这是一套文档完整性规则，不是第二个验证流程。
 
 ## 迁移与破坏性切换
 

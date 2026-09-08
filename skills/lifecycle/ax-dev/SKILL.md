@@ -22,7 +22,7 @@ run the smallest meaningful acceptance check, and report concisely.
 
 Before implementation, consume the accepted design or the route result from `ax-sdd` when the
 project adopts Domain SDD. `ax-dev` owns implementation only; it does not grade Specs, decompose
-Logic Flows, define Requirement/Oracle mappings, or create/freeze execution Todos.
+Logic Flows, define Requirement/Oracle mappings, create/freeze SDD work packets, or own Agent Todo projections.
 
 If the handoff is not executable, return the dependent path to `ax-pipeline` and report the exact
 missing contract rather than recreating an SDD packet inside this Skill.
@@ -38,7 +38,7 @@ Confirm the handoff is executable:
 - material assumptions already resolved by the owning contract/design stage.
 
 If any required boundary is missing, return to `ax-pipeline`; do not fill a requirement, Spec, or
-Todo gap inside implementation.
+work-packet or Spec gap inside implementation.
 
 ## Implementation Rules
 
