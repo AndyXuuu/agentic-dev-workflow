@@ -10,16 +10,58 @@ Project-independent rules for software-engineering work.
 
 ## Task Routing and Critical Path
 
-Before loading optional workflow or domain Skills, classify the requested subject:
+Route every request in this order before loading optional Skills:
 
-- **Agent session/workflow measurement**: when the user asks how long an Agent, OMP or Orca session took, why it was slow, or whether tool/workflow execution was excessive, use `agent-workflow-measurement`. The measured object is the Agent session, not the project behavior mentioned as an example. Do not load project business Skills, create Todo items, or run project tests unless the user separately requests product-behavior verification.
-- **Explicit local low-risk change**: use Fast Path below; do not load lifecycle/domain Skills merely because of the file type.
-- **Non-trivial feature, fix or refactor**: use `ax-pipeline` as the single primary workflow. `ax-backend` and `ax-frontend` add only affected domain decisions; they do not repeat lifecycle gates.
-- **New project/application with no Owner**: use `ax-project-bootstrap` before product design or implementation.
-- **Git commit/sync/history operation**: use `git-workflow` for the requested Git boundary.
-- **Domain SDD adoption/query/audit**: use `ax-sdd` only for its document model and navigation boundary.
+```text
+interaction mode -> subject/operation -> change risk -> primary workflow -> supporting Skills -> agent role/model
+```
+
+The interaction mode is authoritative when a request could match more than one subject:
+
+- **Explanation/query**: answer a question about facts, behavior, findings, or rules from the narrowest read-only evidence. Do not create implementation Todo items, edit code or contracts, deploy, operate production, or silently turn the question into a fix. A structure/governance question about `AGENTS.md`, Skills, profiles, model routing, or workflow rules is a read-only governance query; do not route it to a code-structure Skill.
+- **Existing-operation execution**: requests to invoke an established entrypoint or runbook against runtime objects—including list/query, create, send, submit, cancel, retry, run, or observe—are operations, even when read-only; they are not feature/backend work.
+- **Feature/fix/refactor**: use Fast Path or the Standard Workflow according to the changed risk.
+
+After fixing the interaction mode, apply these subject routes in order:
+
+- **Agent session/workflow measurement**: use `agent-workflow-measurement` as the primary workflow. The measured object is the Agent session, not project behavior used as an example. Do not load project business Skills, create Todo items, or run project tests unless the user separately requests product-behavior verification.
+- **New project/application with no Owner**: use `ax-project-bootstrap` first, then route product work from the generated Owner baseline.
+- **Explicit Domain SDD adoption/query/audit**: use `ax-sdd` for its document model and navigation boundary. For an ordinary feature in an adopted project, `ax-sdd` supports `ax-pipeline`; it is not a second primary workflow.
+- **Git commit/sync/history boundary**: use `git-workflow` for the requested Git boundary. When it follows product work, it remains a separate authorized boundary and does not replace implementation or review.
+- **Existing-operation execution**: use the applicable integration Skill or authoritative operation entrypoint/runbook directly; do not load lifecycle or implementation Skills.
+- **Feature/fix/refactor**: use Fast Path for an explicit local low-risk change; otherwise use `ax-pipeline` as the single primary workflow. `ax-backend` and `ax-frontend` add only affected domain decisions.
 
 Subject binding is sticky for the task. A project problem used as a measurement sample does not change `agent-session` into `project-behavior`; when both are requested, use separate evidence windows and conclusions.
+
+For an existing-operation execution, before the first effectful action read only the applicable
+project rules, one authoritative operation entrypoint/runbook, and one narrow runtime baseline. The
+next tool call should execute the operation; in all cases, execute within ten read-only calls or
+report the exact missing entrypoint, credential, permission or runtime prerequisite. Do not load lifecycle, SDD, architecture,
+frontend or backend implementation Skills, inspect implementation source, or design a new runner
+unless the authoritative entrypoint fails and the user separately requests diagnosis or
+implementation. Creating or observing $N$ product objects is one Agent execution item, not one Todo
+item per object.
+
+For a batch or serial operation, the first unexpected failure, non-terminal blocking state or timeout stops the remaining sequence. Preserve the minimum failure evidence and clean up only temporary resources created by that run. Diagnosis or implementation beyond the requested operation is a separate task; do not expand the failed run in place.
+
+### Session boundary
+
+- A delivered task followed by an unrelated subject should start a fresh Agent session when the runtime supports rollover. If rollover is unavailable, explicitly mark the new subject and do not reuse the previous task's assumptions, Todo state, or acceptance evidence.
+- Compaction may finish the current atomic task. After compaction, keep the same subject only when it remains unfinished; for an unrelated subject, carry forward only the minimum relevant context.
+- A session rollover must not interrupt or evade completion of the current task. Carry forward only the accepted contract, current repository/runtime state, unresolved blocker, and verification evidence needed by the new task.
+
+### Agent role and model routing
+
+Use these roles only when delegation is requested or an applicable project/Skill rule requires it.
+Do not create a subagent when coordination cost exceeds the independent work:
+
+- `worker` -> `gpt-5.6-sol / high`: complex implementation, high-stakes reasoning, complex coding and research.
+- `explorer` -> `gpt-5.6-terra / high`: independent read-only codebase exploration and execution-path mapping.
+- `reviewer` -> `gpt-5.6-terra / high`: independent read-only correctness, regression, security-boundary and verification-gap review.
+- `batch_worker` -> `gpt-5.6-luna / max`: clear, repetitive, bounded and independently verifiable batch work.
+
+When no role or model is specified, a subagent inherits the parent model and reasoning effort. This
+map guides explicit delegation; it is not an automatic content-based model switch.
 
 Keep one active critical-path step:
 
@@ -128,8 +170,9 @@ coverage reconciliation to `ax-sdd`; do not reproduce that SDD model in global r
 Skills. If the project does not adopt Domain SDD, use its own canonical contract and the normal
 `ax-pipeline` lifecycle.
 
-`ax-pipeline` consumes the resulting route (`out-of-sdd`, `Fast Path`, `accepted`, `gap`, or blocked) and controls
-only lifecycle transitions. A missing or conflicting contract blocks only its dependent path. A code
+`ax-pipeline` consumes the resulting SDD status (`out-of-sdd`, `accepted`, `gap`, or `blocked`) and
+controls only lifecycle transitions. `Fast Path` is a delivery route selected before SDD status, not
+an SDD status. A missing or conflicting contract blocks only its dependent path. A code
 defect that violates an accepted contract is an implementation fix; a requested behavior absent from
 the contract requires the owning contract decision first. After routing, inspect only the Owner,
 affected callers, required contracts/data, reusable code, nearby acceptance evidence, and selected verification
