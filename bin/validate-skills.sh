@@ -5,6 +5,10 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(dirname "$SCRIPT_DIR")
 SKILL_CATALOG="$ROOT/skills/catalog.tsv"
 QUICK_VALIDATOR="${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py"
+HAS_PYYAML=0
+if command -v python3 >/dev/null 2>&1 && python3 -c 'import yaml' >/dev/null 2>&1; then
+  HAS_PYYAML=1
+fi
 
 if [ ! -f "$SKILL_CATALOG" ]; then
   echo "missing skill catalog: $SKILL_CATALOG" >&2
@@ -62,7 +66,7 @@ while IFS="$catalog_separator" read -r skill category relative_path; do
     exit 1
   fi
 
-  if [ -f "$QUICK_VALIDATOR" ] && command -v python3 >/dev/null 2>&1; then
+  if [ -f "$QUICK_VALIDATOR" ] && [ "$HAS_PYYAML" -eq 1 ]; then
     if ! quick_validation_output=$(python3 "$QUICK_VALIDATOR" "$skill_dir" 2>&1); then
       echo "standard Skill validation failed for $skill" >&2
       echo "$quick_validation_output" >&2

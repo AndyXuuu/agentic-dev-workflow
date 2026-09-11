@@ -1,54 +1,48 @@
-# {{project-name}} 项目地图
+# {{project-name}} Project Map
 
-## 权威来源
+## Canonical sources
 
-| 主题 | Owner | 何时读取/更新 |
+| Topic | Owner | Read/update condition |
 | --- | --- | --- |
-| 工程与交付规则 | {{rules-owner}} | {{rules-usage}} |
-| 产品行为 | {{product-owner}} | {{product-usage}} |
-| 架构 | {{architecture-owner}} | {{architecture-usage}} |
-| API 契约 | {{api-contract-owner}} | {{api-contract-usage}} |
-| 设计系统 | {{design-owner}} | {{design-usage}} |
+| Engineering rules | {{rules-owner}} | {{rules-usage}} |
+| Product behavior | {{product-owner}} | {{product-usage}} |
+| Architecture | {{architecture-owner}} | {{architecture-usage}} |
+| API contract | {{api-contract-owner}} | {{api-contract-usage}} |
+| Design system | {{design-owner}} | {{design-usage}} |
 
-## 架构与 Owner
+## Owners and boundaries
 
-| 职责 | Owner | 边界/复用规则 |
+| Responsibility | Owner | Boundary/reuse rule |
 | --- | --- | --- |
-| 入口与编排 | {{entry-owner}} | {{entry-boundary}} |
-| 业务逻辑 | {{business-owner}} | {{business-boundary}} |
-| API/外部服务 | {{integration-owner}} | {{integration-boundary}} |
-| 持久化/状态 | {{state-owner}} | {{state-boundary}} |
-| UI/展示 | {{ui-owner}} | {{ui-boundary}} |
+| Entry and orchestration | {{entry-owner}} | {{entry-boundary}} |
+| Business logic | {{business-owner}} | {{business-boundary}} |
+| API/external service | {{integration-owner}} | {{integration-boundary}} |
+| Persistence/state | {{state-owner}} | {{state-boundary}} |
+| UI/presentation | {{ui-owner}} | {{ui-boundary}} |
 
-删除不适用于目标项目的行，不要保留空 Owner。
+Remove inapplicable rows and empty Owners.
 
-## 生成与受保护区域
+## Generated and protected paths
 
-- {{protected-area-1}}
-- {{protected-area-2}}
+{{generated-and-protected-paths}}
 
-## 验证命令
+## Verification commands
 
-| 验证层 | 目的 | 命令 | 适用条件/Owner |
+| Layer | Purpose | Command | Condition/Owner |
 | --- | --- | --- | --- |
-| Focused | 最小业务验收/smoke | `{{focused-acceptance-command}}` | {{focused-acceptance-condition}} |
-| Focused | Scoped Lint/类型检查 | `{{scoped-static-command}}` | {{scoped-static-condition}} |
-| 整体/集成 | 跨 Owner/package/workspace 门禁 | `{{integration-acceptance-command}}` | {{integration-acceptance-condition}} |
-| CI/发布 | 覆盖率、审计、E2E、全量检查、构建或部署 | `{{ci-release-command-or-config}}` | {{ci-release-owner-and-condition}} |
-| 人工/运行时 | 本地预览 | `{{preview-command}}` | {{preview-condition}} |
+| Focused | Business acceptance/smoke | `{{focused-acceptance-command}}` | {{focused-acceptance-condition}} |
+| Focused | Scoped lint/type check | `{{scoped-static-command}}` | {{scoped-static-condition}} |
+| Integration | Cross-Owner/package gate | `{{integration-acceptance-command}}` | {{integration-acceptance-condition}} |
+| CI/release | Full checks, build, audit, or deployment | `{{ci-release-command-or-config}}` | {{ci-release-owner-and-condition}} |
+| Runtime/manual | Local preview | `{{preview-command}}` | {{preview-condition}} |
 
-删除不存在的命令，不自行发明替代命令。不要把 CI 持有的完整门禁默认复制为每次本地改动的验证步骤；同时不得用 focused 本地通过替代 CI/发布状态。
-注明聚合目标实际包含哪些检查、各层应在哪个边界运行，以及真正需要特定主机/平台/凭证的命令。若一个门禁包含另一门禁，同一交付输入默认只运行所选的更强门禁；若 focused 回归不能被其可靠替代，则明确保留原因。不要把真实服务或部署环境限制泛化到不相关的本地检查。
+Remove nonexistent commands. Record command containment and required host, platform, credential, or side effect.
+Run the strongest selected gate once per delivery input and retain focused evidence when it proves a distinct result.
 
-## 项目特有风险
+## Project risks
 
-- {{project-risk-1}}
-- {{project-risk-2}}
+{{project-risks}}
 
-## 已知例外与缺口
+## Verified gaps and exceptions
 
-- {{verified-owner-exception}}
-- {{cross-repository-contract}}
-- {{missing-canonical-or-verification-gap}}
-
-只保留已验证的例外和缺口。若项目没有业务验收、CI、部署或某类 canonical owner，明确写“未发现”，不要发明命令、目录或规则。
+{{verified-gaps-and-exceptions}}

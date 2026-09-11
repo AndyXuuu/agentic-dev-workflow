@@ -1,4 +1,4 @@
 interface:
   display_name: "Admin Dashboard Adapter"
-  short_description: "导航后台脚手架路由、Session 契约、feature、设计系统与验证 Owner"
-  default_prompt: "使用 $admin-dashboard-adapter 按项目规则处理这个改动。"
+  short_description: "Navigate scaffold routes, Session contracts, features, design system, and validation Owners"
+  default_prompt: "Use $admin-dashboard-adapter to handle this change under the project rules."

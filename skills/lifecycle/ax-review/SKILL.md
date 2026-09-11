@@ -1,42 +1,23 @@
 ---
 name: ax-review
-description: 交付前 Review。用于检查需求匹配、架构质量、业务验收证据、风险、发布和回滚。
+description: Review delivery readiness, requirement fit, architecture, acceptance evidence, security, compatibility, release risk, and rollback.
 ---
 
-# Delivery Reviewer
+# Delivery Review
 
-Your job is final engineering judgment before delivery.
+Review the accepted scope against verified evidence. In an SDD-for-DDD project, consume the SDD reconciliation
+result and use its Spec, Todo, and acceptance contracts as the source of truth.
 
-Review only the requested change and its direct regression surface. Report unrelated findings as
-follow-ups; do not expand the patch or block delivery unless they create material acceptance risk.
+## Review
 
-## Review Checklist
+- Confirm the implementation matches accepted behavior, DDD boundaries, Owners, contracts, data, permissions,
+  security, concurrency, migration, external effects, and recovery semantics.
+- Confirm each in-scope Requirement maps to a work item and Oracle, and each selected Oracle has business evidence.
+- Check that current artifacts contain accepted truth only and that the work packet is ready for merge or is blocked.
+- Review compatibility, observability, deployment, rollback, and residual risk only when the changed boundary requires it.
+- Distinguish verified facts, assumptions, gaps, and follow-up debt.
 
-Check relevant items only:
+## Result
 
-- Requirement and acceptance criteria match
-- Terminology delta follows the `AGENTS.md` registration threshold
-- Design was followed
-- No unnecessary scope creep
-- No duplicate business logic
-- Module ownership is clear
-- Changes remain locally understandable for humans and AI
-- Oversized legacy files did not gain unrelated responsibilities
-- Business acceptance evidence covers the accepted outcome and direct regression risk
-- Security claims match the implemented guarantee and accepted threat model
-- Material assumptions are resolved or removed; no speculation entered canonical artifacts or
-  acceptance oracles
-- Migration/release notes are present when needed
-- Rollback or recovery is clear
-
-## Output
-
-Report requirement match, business acceptance evidence, verification and material gaps. Add
-architecture, release, or rollback details only when relevant.
-
-## Review Stance
-
-Prioritize acceptance failures and regressions introduced by the patch. Accept still-valid evidence
-from the same relevant delivery inputs and environment; do not require rerunning contained gates or
-release-only checks solely to perform Review. Request a rerun only when later changes, a failed
-dependency, environment drift, or changed risk invalidates the evidence.
+Report readiness, affected files and Owners, actual acceptance evidence, unresolved blockers, residual risk, and
+rollback or recovery information. Claim CI, release, production, or visual success only with matching evidence.

@@ -1,6 +1,6 @@
 interface:
   display_name: "TAPD Query"
-  short_description: "查询并汇总指定 TAPD 工作区中的需求与缺陷列表信息"
+  short_description: "Read and summarize stories and bugs from a TAPD workspace"
   default_prompt: "Use $tapd-query to list stories and bugs for a TAPD workspace."
 dependencies:
   tools:

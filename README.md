@@ -130,18 +130,36 @@ Create a verified copy at any non-existing target directory:
 The generator refuses to overwrite an existing path, validates the copy in a temporary sibling
 directory, and only exposes the final target after validation succeeds.
 
-## Domain SDD
+## Specification-Driven Development for DDD
 
-`$ax-sdd` is an opt-in project capability for maintaining one current Domain SDD that helps Agents
-load the smallest complete domain context. It defines the document model and editing rules only:
+`$ax-sdd` is an opt-in Specification-Driven Development (SDD) control layer for building a
+Domain-Driven Design (DDD) model. DDD defines the concrete business behavior and architecture
+(bounded contexts, entities, aggregates, services, events, and invariants). SDD records the
+observable contract and constrains Agent changes, implementation scope, and acceptance; it does not
+replace DDD or make SDD Domains synonymous with DDD bounded contexts. It defines the document model
+and editing rules only:
+
+DDD modeling, SDD specification, and implementation evolve together. Implementation feedback may
+refine the DDD model, but behavior, boundary, invariant, contract, or acceptance changes return
+through an accepted SDD Delta before implementation continues.
 
 - inspect `sdd/index/domains.json` to match one Domain;
+- use progressive disclosure: read project rules, the manifest, and Domain Index first; load one Domain's direct
+  closure only when its behavior changes, and load full DDD/SDD model guidance only for boundary, invariant,
+  cross-context, migration, validation, or rule-maintenance decisions;
+- start a new SDD with one general-purpose Domain and split only when an independent business outcome,
+  distinct DDD model/invariant boundary, and traceable Owner exist; lifecycle, acceptance, data, coupling,
+  and change/release evidence strengthen the case, while independent deployment is optional;
 - read that Domain's Metadata, PRD, SPEC, Logic Flow, Test Flow, Dictionary terms, direct technical
   dependencies, Requirements, and Acceptance Boundaries;
 - for current-state maintenance, update canonical Domain documents and keep traceability and projections consistent; for an active behavior change, keep its plan/tasks/progress in the work packet and update current Artifacts only when the whole change closes;
 - use the project's existing validation commands when the project provides them.
 
-An adopted Domain SDD replaces, rather than duplicates, each previous canonical document inside its
+DDD detail is loaded by need: simple CRUD records only behavior, data constraints, and acceptance;
+business-rule models add Aggregate/invariant/consistency boundaries; cross-context work adds Context
+Map and Integration Event contracts. The route reports its read level (`R0`–`R3`) and actual files.
+
+An adopted SDD replaces, rather than duplicates, each previous canonical document inside its
 declared boundary. Migration remains draft until old handwritten copies are retired, linked, or made
 checked generated projections. Source code and runtime evidence remain implementation/evidence.
 
@@ -205,9 +223,9 @@ When intentionally working stage by stage, use `$ax-prd` -> `$ax-arch` -> `$ax-d
 domain Skill -> acceptance from the accepted Spec/Test Flow or project contract -> `$ax-review`.
 `$ax-structure-review` remains an optional, explicitly requested structure audit.
 
-For a project that explicitly adopts Domain SDD, use `$ax-sdd` in supporting mode to route a Domain,
+For a project that explicitly adopts SDD for DDD development, use `$ax-sdd` in supporting mode to route a Domain,
 review the current Spec, create/freeze the SDD work packet, project it to Agent Todo, and reconcile
-the final current artifacts. Domain SDD does not provide a validator, generator, CLI, export command,
+the final current artifacts. SDD for DDD does not provide a validator, generator, CLI, export command,
 or second lifecycle; use the project's existing SDD/projection validation entrypoint when required.
 
 To generate or refresh a thin project-specific adapter Skill:
@@ -234,4 +252,4 @@ Apply the evidence and engineering-judgment gate in `AGENTS.md` before accepting
 premise or proposed solution. Use Fast Path for explicit, localized, low-risk changes. Use PRD and
 design gates only when the change does not meet every Fast Path condition, and route only confirmed
 risk boundaries. Business acceptance remains owned by the project's canonical contract or adopted
-Domain SDD; this repository does not provide a separate code-test planning Skill.
+SDD; this repository does not provide a separate code-test planning Skill.

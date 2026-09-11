@@ -1,4 +1,4 @@
 interface:
   display_name: "AX Frontend"
-  short_description: "项目无关的前端实施、设计系统治理、采用检查与质量验证流程"
-  default_prompt: "使用 $ax-frontend 规划、实现并验证这个前端改动或设计系统审查。"
+  short_description: "Frontend implementation, design-system governance, and verification"
+  default_prompt: "Use $ax-frontend to plan, implement, and verify this frontend change or design-system review."

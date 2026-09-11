@@ -16,7 +16,7 @@ flowchart TB
     subgraph Existing["现有通用能力"]
         L["生命周期<br/>PRD · 架构 · 开发 · 测试 · Review"]
         D["工程领域<br/>前端 · 后端 · 结构质量"]
-        R["仓库治理<br/>Git Workflow · Project Adapter · Project Bootstrap · Domain SDD"]
+        R["仓库治理<br/>Git Workflow · Project Adapter · Project Bootstrap · SDD for DDD"]
         I["外部集成<br/>TAPD · 后续 GitHub/Jira"]
     end
 

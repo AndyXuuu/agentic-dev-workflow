@@ -1,22 +1,21 @@
-<!-- Merge only missing rules into an existing AGENTS.md. Never replace the file or duplicate equivalent rules. -->
+# {{project-name}} Agent Rules
 
-## Standalone Minimum Gate
+This file is the project's minimum independent rule set.
 
-This repository must remain usable without personal global Agent rules or optional global Skills:
+## Scope and ownership
 
-1. Before editing, confirm the goal, scope, acceptance result, affected Owner, reusable code,
-   generated boundaries and the narrowest meaningful verification. Ask only when an unresolved
-   choice changes behavior, contracts, data, permissions, billing, security or workflow.
-2. Register terminology only for an independently identified/lifecycled concept, public or
-   persistent contract, cross-Owner/security boundary, or demonstrated naming collision. Local
-   fields, helpers, UI-only states and implementation details do not require a registry entry.
-3. Treat material assumptions as unresolved until verified or explicitly decided; otherwise remove
-   the assumption and dependent work. Preserve established security boundaries without inventing
-   stronger roles, approvals or integrity guarantees.
-4. Inspect the existing Owner and reusable code before adding logic. Verify observable behavior at
-   the narrowest stable Owner; for bugs preserve a focused pre/post signal when practical, and do
-   not add permanent tests solely for private implementation details.
-5. Before delivery, report changed/generated files, actual verification, remaining risks and
-   recovery notes when relevant.
+- Confirm the requested outcome and current behavior before editing.
+- Keep each responsibility, data write, contract, and side effect under one verified Owner.
+- Reuse existing capabilities before adding abstractions or dependencies.
 
-Optional global rules may provide stricter or more detailed guidance when installed; this section is the repository-local fallback, not a second full engineering standard.
+## Security and safety
+
+- Validate inputs and permissions at boundaries.
+- Protect secrets and sensitive data; keep them out of logs and commits.
+- Define timeout, retry, idempotency, concurrency, partial failure, and recovery behavior when relevant.
+
+## Verification and delivery
+
+- Run the narrowest check that proves the changed business result.
+- Broaden for public contracts, migrations, cross-Owner changes, high-risk boundaries, or project gates.
+- Report changed files, evidence, gaps, and residual risk.

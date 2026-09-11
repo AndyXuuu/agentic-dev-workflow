@@ -1,4 +1,4 @@
 interface:
-  display_name: "{{display-name}}"
-  short_description: "{{short-description-25-to-64-characters}}"
-  default_prompt: "使用 ${{adapter-name}} 按项目规则处理这个改动。"
+  display_name: "{{adapter-display-name}}"
+  short_description: "Navigate verified Owners and commands for {{project-name}}"
+  default_prompt: "Use ${{adapter-name}} to route this change through the project's verified Owners, canonical documents, and validation commands."

@@ -1,4 +1,4 @@
 interface:
-  display_name: "AX Project SDD"
-  short_description: "定义全项目 current behavior，并按 Domain 提供最小充分上下文"
-  default_prompt: "使用 $ax-sdd 维护项目级 Domain SDD：先按 Domain Index 定位本次任务的 primary/affected Domain，再读取最小充分上下文；Domain 是组织与路由单位，不是项目规范范围。"
+  display_name: "AX SDD for DDD"
+  short_description: "Constrain DDD model work with Specification-Driven Development"
+  default_prompt: "Use $ax-sdd to constrain DDD work: identify business behavior and model boundaries, record observable specifications and deltas, and verify ownership and acceptance. Start with one general SDD Domain; split only with an independent outcome, distinct model or invariant boundary, and a traceable owner."

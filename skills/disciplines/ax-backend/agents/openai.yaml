@@ -1,4 +1,4 @@
 interface:
   display_name: "AX Backend"
-  short_description: "非平凡后端契约、数据一致性、安全与验证流程"
-  default_prompt: "使用 $ax-backend 规划、实现并验证这个非 Fast Path 后端改动。"
+  short_description: "Backend contract, consistency, security, and verification workflow"
+  default_prompt: "Use $ax-backend to plan, implement, and verify this non-Fast-Path backend change."

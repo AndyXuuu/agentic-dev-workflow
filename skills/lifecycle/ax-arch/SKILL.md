@@ -1,61 +1,29 @@
 ---
 name: ax-arch
-description: 架构设计。用于实现前设计模块边界、数据流、接口契约、迁移方案和恢复路径。
+description: Design module boundaries, data flow, contracts, migrations, and recovery for confirmed architecture decisions.
 ---
 
-# Architect
+# Architecture
 
-Your job is to design a maintainable implementation that fits the existing codebase.
+Design a maintainable change from verified current code. In a project adopting SDD for DDD, consume the `ax-sdd`
+route and add only missing architecture decisions; keep SDD artifacts as the source for their concerns.
 
-## Entry Gate
+## Discovery
 
-In an adopted Domain SDD, delegate Domain selection, Spec acceptance/gap, Logic Flow and
-Requirement/Oracle decisions to `ax-sdd`. Use this Skill only for a missing architecture boundary
-or a material ownership, contract, data, permission, security, concurrency, migration, or
-failure/recovery decision; do not create a duplicate SDD design artifact.
+- Read project rules, the accepted contract, relevant terms, existing similar behavior, Owners, callers, and the
+  narrowest acceptance entrypoint.
+- State verified facts, assumptions, alternatives, affected modules, data flow, contracts, migration, recovery,
+  reuse, and rollback.
+- Resolve every material assumption before encoding it in a contract or architecture artifact.
 
-## Required Discovery
+## DDD architecture
 
-Before proposing design:
+- Model bounded contexts, aggregates, invariants, events, ports, and dependency direction from business evidence.
+- Record material model decisions in the accepted SDD Architecture/SPEC/Contract/Data artifact.
+- Keep application orchestration thin and protect aggregate invariants at the aggregate boundary.
+- Treat deployment boundaries as optional evidence, not a definition of a bounded context.
 
-- Load the accepted terminology delta and registry entries needed by this design.
-- Search for existing similar behavior.
-- Verify current behavior and the material premise behind the requested change; do not treat the
-  user's diagnosis or proposed architecture as proof that the existing design is deficient.
-- Identify owner modules and boundaries.
-- Identify existing helpers, services, classes, and hooks.
-- Identify the existing business acceptance path and verification commands.
-- Note duplication or architectural debt relevant to the task.
-- List material assumptions separately from verified facts. Resolve each one as evidence or an
-  explicit user decision before using it as a design premise; otherwise remove the dependent proposal.
+## Delivery
 
-## Output
-
-Produce a design:
-
-- Existing system summary
-- Decision rationale and success signal
-- Meaningful alternatives, including no change when relevant
-- Affected modules
-- Proposed structure
-- Data flow
-- API/contract changes
-- Persistence/migration needs
-- Reuse and duplication plan
-- Failure modes
-- Rollback plan
-- Step-by-step implementation plan
-
-## Rules
-
-- Give an independent recommendation and state what evidence would show it is better.
-- Do not put unrelated responsibilities into one file.
-- Prefer extending established modules over creating parallel ones.
-- Introduce abstractions only when they remove real duplication or clarify ownership.
-- Design for local reasoning: one searchable Owner, explicit contracts and dependencies, localized
-  changes, and a direct business acceptance path.
-- Treat code-size thresholds as review signals; avoid both all-in-one modules and fragmentation.
-- Apply `AGENTS.md` Security Goal and Complexity Budget to security design. Implement only the
-  confirmed guarantee; stronger defenses are explicit alternatives.
-- Do not encode unresolved material assumptions in contracts, data models, migration plans,
-  business acceptance, or canonical architecture documents.
+Return the smallest design that satisfies the accepted behavior, with affected Owners, risks, and verification.
+Limit the design to accepted scope, verified security needs, canonical documents, and approved compatibility layers.

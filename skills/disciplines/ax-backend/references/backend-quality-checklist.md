@@ -1,42 +1,35 @@
-# 后端质量检查表
+# Backend Quality Checklist
 
-## 契约与边界
+## Contracts and boundaries
 
-- 已从 canonical 源契约开始修改，生成物没有手工编辑。
-- Handler/controller 只处理协议、身份、输入与响应映射。
-- 业务规则、权限、计费、格式化和错误映射位于既有 Owner。
-- 跨模块/服务通过正式接口，不越过边界直读他方数据。
-- 第三方 SDK 被 adapter/client 隔离，领域层不依赖供应商类型。
+- Start from the canonical source contract and regenerate projections.
+- Keep protocol, identity, input validation, and response mapping at the boundary.
+- Keep business rules, permissions, billing, formatting, and errors in their established Owner.
+- Use formal interfaces across modules and isolate third-party SDKs behind adapters.
 
-## 数据与一致性
+## Data and consistency
 
-- 每份数据有唯一写 Owner，事务覆盖真实一致性边界。
-- 重复写、并发、锁、隔离、幂等键和唯一约束行为明确。
-- 部分失败有原子回滚、补偿、重试或人工恢复路径。
-- Migration 可排序、可验证、尽量可重入；大表锁和回填风险已评估。
-- 发布顺序兼容旧/新版本并存；不可逆变化有缓解与恢复方案。
+- Give each write one Owner and each transaction a real consistency boundary.
+- Define duplicate writes, concurrency, locks, isolation, idempotency, partial failure, compensation, and recovery.
+- Make migrations ordered, verifiable, and as repeatable as practical; assess locks and backfills.
+- Define compatibility while old and new versions coexist.
 
-## 外部调用与异步处理
+## External and asynchronous work
 
-- 外部调用有 timeout；retry 有界、退避且只用于安全操作。
-- Rate limit、circuit breaker、降级和依赖故障反馈符合项目策略。
-- Producer/consumer 定义至少一次/至多一次语义、去重、顺序和重放。
-- Worker 失败不会静默丢失；死信、告警和人工恢复入口明确。
-- 定时任务和 webhook 处理重复执行、乱序、签名与过期请求。
+- Bound timeouts and retries; retry only safe or idempotent operations with backoff.
+- Define delivery semantics, deduplication, ordering, replay, dead letters, alerts, and manual recovery.
+- Define webhook signatures, expiry, duplicate delivery, and out-of-order handling.
 
-## 安全与可观测性
+## Security and observability
 
-- 安全检查仅验证已确认的威胁模型和保证等级，没有把剩余风险自动转成新增需求。
-- 输入在可信边界校验；认证不替代授权，租户/资源边界可验证。
-- 密钥、令牌、个人数据、支付数据不硬编码、不进入日志或错误响应。
-- 错误保留 cause，公共错误不泄露内部实现或敏感信息。
-- 结构化日志、指标和追踪能定位关键状态转换与失败，不重复计数。
-- 审计、数据保留和删除行为符合项目要求。
+- Validate only the accepted threat model and guarantee level.
+- Validate inputs, authentication, authorization, tenant and resource boundaries at trusted edges.
+- Protect secrets and sensitive data; preserve causes without leaking internals.
+- Make logs, metrics, traces, audits, retention, and deletion match project requirements.
 
-## 业务验收与交付
+## Acceptance and delivery
 
-- Bug 具有修复前后同一条可观察业务失败证据。
-- 只覆盖本次改动实际影响的业务成功、非法输入、边界、权限、并发、重复请求或依赖失败场景，不机械补齐清单。
-- 契约、迁移和运行时验收验证真实兼容性、数据结果和重复执行语义。
-- 验收断言可观察业务行为，不复制实现逻辑或用 mock 隐藏真实风险。
-- 已区分本地最小验收、按风险触发的整体门禁和 CI/发布门禁；已报告未验证项、部署/迁移顺序和回滚/恢复方式。
+- Keep the same observable failure evidence before and after a bug fix.
+- Test only scenarios affected by the change: success, invalid input, boundaries, permissions, concurrency,
+  duplicates, dependency failure, contracts, migrations, and runtime behavior.
+- Separate focused, risk-triggered aggregate, and CI/release gates. Report unverified items and rollback.

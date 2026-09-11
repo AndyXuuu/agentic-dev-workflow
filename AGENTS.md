@@ -24,7 +24,8 @@ interaction mode -> subject/operation -> change risk -> primary workflow -> supp
 - **Feature/fix/refactor:** select Fast Path for fully local low-risk work; select `ax-pipeline` otherwise.
 - **Agent-session measurement:** use `agent-workflow-measurement` for Agent/Orca session efficiency.
 - **New project bootstrap:** use `ax-project-bootstrap` before design or implementation when the project Owner is being established.
-- **Domain SDD:** use `ax-sdd` when the project explicitly adopts its manifest and index.
+- **SDD for DDD:** use `ax-sdd` when the project explicitly adopts its manifest and index; SDD constrains
+  Agent changes, while DDD defines the business model and domain architecture.
 - **Git commit/sync:** use `git-workflow` as a separate authorized boundary.
 
 For operation batches, terminate at the first unexpected failure, timeout, or non-terminal block. Preserve
@@ -85,11 +86,16 @@ Use the role's declared model and effort. Keep delegation bounded by an independ
 
 - Lifecycle Skills own `ax-prd`, `ax-arch`, `ax-dev`, `ax-review`, and `ax-pipeline` stages.
 - Domain Skills add affected decisions through `ax-frontend`, `ax-backend`, and `ax-structure-review`.
-- Repository Skills own Git, project bootstrap/adaptation, and adopted Domain SDD boundaries.
+- Repository Skills own Git, project bootstrap/adaptation, and adopted SDD boundaries.
 - In adopted SDD projects, use the Domain Index as the navigation graph and read the selected Domain's smallest
-  sufficient closure. Keep active changes in the Git-ignored work packet; reconcile current artifacts,
-  projections, and traceability atomically; give each Requirement one Domain Owner and one owned Test Flow;
-  run the existing SDD validation entrypoint once.
+  sufficient closure. Use DDD to shape bounded contexts, aggregates, services, events, invariants, and dependency
+  direction; use SDD to constrain the Agent's observable behavior, change delta, ownership, and acceptance.
+- Apply progressive disclosure: read project rules, the SDD manifest, and Domain Index first; load one Domain's
+  direct closure only when its behavior contract changes; load DDD model details or the full SDD model only for
+  boundary, invariant, cross-context, migration, validation, or rule-maintenance decisions. Report actual reads.
+- Keep active changes in the Git-ignored work packet; reconcile current artifacts, projections, and traceability
+  atomically; give each Requirement one Domain Owner and one owned Test Flow; run the existing SDD validation
+  entrypoint once.
 - Synchronize registered projects with `sync_rules: true` only. Verify each repository root, rules, branch,
   upstream, and working-tree state, and keep its changes, validation, commit, and synchronization independent.
 - For new projects, inspect the registered scaffold catalog, confirm target, stack, security, and license,
