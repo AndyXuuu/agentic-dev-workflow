@@ -13,4 +13,3 @@ ax-sdd	repository	repository/ax-sdd
 ax-project-bootstrap	repository	repository/ax-project-bootstrap
 ax-project-adapter	repository	repository/ax-project-adapter
 tapd-query	integrations	integrations/tapd-query
-omp-question-first	integrations	integrations/omp-question-first

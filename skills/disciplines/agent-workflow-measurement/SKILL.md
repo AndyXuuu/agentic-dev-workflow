@@ -1,6 +1,6 @@
 ---
 name: agent-workflow-measurement
-description: 只读测量 Agent、OMP、Orca 会话的墙钟时间、工具调用、等待、重复读取、测试与门禁开销，并判断工作流是否过度。用于用户询问 Agent 执行多久、为什么慢、工具或回合是否过多、工作流是否符合预期；不用于测试目标项目业务性能。
+description: 只读测量 Agent、Orca 会话的墙钟时间、工具调用、等待、重复读取、测试与门禁开销，并判断工作流是否过度。用于用户询问 Agent 执行多久、为什么慢、工具或回合是否过多、工作流是否符合预期；不用于测试目标项目业务性能。
 ---
 
 # Agent Workflow Measurement
@@ -11,7 +11,7 @@ description: 只读测量 Agent、OMP、Orca 会话的墙钟时间、工具调�
 
 首次工具调用前在内部固定一项：
 
-- `agent-session`：Agent/OMP/Orca 会话墙钟、回合和工具开销。
+- `agent-session`：Agent/Orca 会话墙钟、回合和工具开销。
 - `project-behavior`：目标项目功能、性能或运行时行为；转到项目 Owner 和 focused 验证。
 - `separate`：两者都要，分别建立时间窗和结论，禁止混合统计。
 
@@ -23,11 +23,11 @@ description: 只读测量 Agent、OMP、Orca 会话的墙钟时间、工具调�
 
 1. 不建立 Todo，不加载目标项目业务 Skill，不运行项目 formatter、lint、测试、构建、全量门禁、部署或生产命令。
 2. Orca 管理的工作区先使用 `$orca-cli` 定位当前/近期 worktree、terminal 和持久化会话；已知 session JSONL 时直接读取或一次解析。
-3. 最多三个工具波次：定位会话、解析统计、仅在解释机制时读取至多两份 `omp://` 文档。证据已回答问题即停止。
+3. 最多三个工具波次：定位会话、解析统计，必要时读取会话运行时文档。证据已回答问题即停止。
 4. 默认不运行 Git inspection。只有区分提交/同步阶段造成的开销时，才从会话记录统计既有 Git 命令。
 5. 不读取 secret、`.env`、Token、凭证、原始业务数据或生产日志正文；命令文本和输出先按类型归类再报告。
 
-超出预算只允许因为：目标会话不明确、输出被截断需恢复 artifact、或必须区分 OMP 内建行为与自定义规则。报告具体原因，不转向业务实现调查。
+超出预算只允许因为：目标会话不明确、输出被截断需恢复 artifact、或必须区分运行时内建行为与自定义规则。报告具体原因，不转向业务实现调查。
 
 ## 指标
 
@@ -44,7 +44,6 @@ description: 只读测量 Agent、OMP、Orca 会话的墙钟时间、工具调�
 
 按证据区分：
 
-- OMP 内建机制：上下文注入、Skill 暴露、后台 job、Todo 状态和提醒。
 - 全局自定义规则：Fast Path、primary workflow、验证和交付门禁。
 - 项目规则：Owner、命令、发布或环境限制。
 - Agent 自主选择：误路由、重复读取、重复验证、轮询和过长回答。

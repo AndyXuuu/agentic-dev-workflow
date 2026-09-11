@@ -95,7 +95,6 @@ skills/
     ax-project-adapter/
   integrations/
     tapd-query/
-    omp-question-first/
 templates/
   PRD.md
   DESIGN.md
@@ -220,18 +219,10 @@ $ax-project-adapter Inspect this repository and generate its project adapter ski
 The generated adapter contains only project navigation and project-specific constraints. Global
 engineering gates and reusable domain workflows stay in this repository's global rules and Skills.
 
-For an OMP build that supports `conversation.questionFirst`, use the optional runtime adapter:
-
-```text
-$omp-question-first Check compatibility and install the reversible launcher.
-```
-
 If `.local.env` contains `TAPD_ACCESS_TOKEN` or `TAPD_KEY`, the installer configures
 the MCP process to load that ignored project-local file dynamically without copying the
 token into Codex configuration. Otherwise, the token is entered without terminal echo
 and stored only in the Codex user MCP configuration. Then restart Codex / ChatGPT and use:
-
-The launcher uses a temporary OMP config overlay and does not modify global OMP configuration.
 
 For project-independent local commits and remote synchronization, use `$git-workflow`.
 For read-only TAPD story and bug queries, install the MCP server with
