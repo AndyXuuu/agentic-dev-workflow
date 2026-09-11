@@ -30,3 +30,5 @@ the `ax-sdd` handoff as the source for requirements and acceptance plans.
 
 Run the narrowest business, static, type, or browser check that proves the result. Broaden for shared components,
 public contracts, permissions, cross-Owner behavior, or project gates. Report evidence and unverified states.
+Base durable UI tests on observable user outcomes, accessibility contracts, public component behavior, and confirmed
+regressions. Internal render helpers, hooks, branches, and call order do not create separate test purposes.

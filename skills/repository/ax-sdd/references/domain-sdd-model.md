@@ -89,6 +89,9 @@ Current artifacts contain verified current truth only:
 - Logic Flow: stable triggers, Owners, facts, effects, failures, recovery, and cross-context collaboration; express
   business collaboration rather than class or function call graphs.
 - Test Flow: business proof linked to journeys, Requirements, Flows, and Oracles; express observable business outcomes.
+  Test cases protect business facts, stable contracts, invariants, security boundaries, migration results, or confirmed
+  regressions. Methods, helpers, classes, components, call order, and internal branches are implementation detail and
+  do not create separate test purposes.
 - Contract/Data/Architecture/Operation/Quality: precise technical boundaries and their Owners.
 
 Every Requirement has one canonical Domain Owner and at least one owned Test Flow. Traceability lists the

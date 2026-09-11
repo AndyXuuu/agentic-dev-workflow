@@ -118,6 +118,7 @@ Report CI and release gates as passed only when matching evidence exists.
 
 Tests protect requirements, public contracts, regression risks, and observable behavior. Derive inputs and expectations from accepted
 criteria, authoritative contracts, domain rules, and boundary conditions rather than implementation details or unresolved assumptions.
+Methods, helpers, components, render branches, and call order are implementation details; they do not create separate test purposes.
 
 ## Delivery
 

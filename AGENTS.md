@@ -134,6 +134,11 @@ remain stable:
 ## Acceptance and delivery
 
 - Derive business acceptance from the accepted Spec, Requirement, Oracle, Logic Flow, Test Flow, or project contract.
+- Design each test around an observable business fact, stable public contract, domain invariant, security boundary,
+  migration result, or confirmed regression. Treat the test subject as the behavior and its oracle, not the method,
+  helper, class, component, call order, or internal implementation structure.
+- Add a permanent test only when it protects a business-relevant risk and existing evidence at a stable boundary is
+  insufficient. Reuse one business-level test across internal implementations that preserve the same behavior.
 - For bug fixes, preserve the same observable failure evidence before and after the fix.
 - Prefer the narrowest stable business or contract check; broaden for cross-Owner, public, high-risk, or explicit
   project-gate boundaries.

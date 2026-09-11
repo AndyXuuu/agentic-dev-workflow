@@ -33,3 +33,5 @@ details outside the domain model unless an accepted architecture records an exce
 
 Run the narrowest business, contract, static, or type check that proves the changed result. Broaden for public
 contracts, migrations, transactions, cross-Owner changes, or explicit project gates. Report evidence and gaps.
+Base durable tests on business facts, public contracts, invariants, security boundaries, migration results, and
+confirmed regressions. Internal methods, helpers, and call graphs do not create separate test purposes.

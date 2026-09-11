@@ -15,6 +15,10 @@ Spec grading, Requirement and Oracle definition, Work Packets, and Todo state re
 Before editing, confirm the accepted behavior/design, affected Owners and callers, reusable logic, acceptance
 entrypoint, and resolved material assumptions. Return the dependent path when any boundary is missing.
 
+Define tests from the accepted business result and an independent oracle. Keep one business-level test when internal
+methods, helpers, classes, or components implement the same behavior; add a narrower test only for a distinct stable
+contract, invariant, security boundary, migration, or confirmed regression.
+
 ## Implementation
 
 - Follow local patterns and keep business rules in the established domain/service Owner.
