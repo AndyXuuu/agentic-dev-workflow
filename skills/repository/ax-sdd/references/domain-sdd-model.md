@@ -146,8 +146,31 @@ An active packet contains `schema_version`, `id`, `status`, `classification`, `p
 `affected_domains`, `baseline`, `delta`, `acceptance`, and `items`. Packet status is `draft`, `frozen`,
 `executing`, `blocked`, or `ready-to-merge`; item status is `pending`, `in-progress`, `blocked`, or `done`.
 Each item has one Owner, one Flow or observable result, at least one Requirement and Oracle, dependencies,
-affected artifacts/implementation/projections, and `done_when`. Dependencies are acyclic. `draft` packets keep Todo
+affected artifacts/implementation/projections, `done_when`, and an `intervention` object. Dependencies are acyclic. `draft` packets keep Todo
 projection pending; `ready-to-merge` requires all items done and passed Oracle evidence.
+
+The `intervention` object is the canonical blocker classification:
+
+```json
+{"type":"none","status":"not-needed"}
+```
+
+Allowed `type` values are `none`, `owner_decision`, `cross_workspace`, `environment_provision`,
+`release_approval`, and `user_choice`. `type = none` MUST use `status = not-needed`, contain no
+human-confirmation request, and may coexist with `blocked = true`. For any other type with
+`status = pending`, require `authority`, `why_agent_cannot_resolve`, `required_decision_or_action`,
+and `close_evidence`; include `options` when choices exist. `cross_workspace` also requires an
+outbox/intake handoff and MUST NOT address the primary user. `release_approval.authority` MUST be the
+configured release Owner.
+
+`needs_human_confirmation` is derived only as:
+
+```text
+intervention.type in {owner_decision, environment_provision, release_approval, user_choice}
+and intervention.status == pending
+```
+
+Packets MUST reject a manually supplied value that disagrees with this computation.
 
 `baseline.artifacts` stores SHA-256 digests of the frozen closure. Digest changes block the packet until the
 affected Delta and items are reviewed and frozen again. Delta operations are `ADDED`, `MODIFIED`, `REMOVED`,

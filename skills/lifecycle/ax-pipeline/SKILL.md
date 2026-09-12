@@ -30,6 +30,10 @@ Use one critical path. Select Fast Path for explicit, local, low-risk work; othe
 - Keep current artifacts factual and active work in the SDD Work Packet.
 - Stop only the dependent path when a material requirement, ownership, contract, data, security, or feasibility
   decision changes; update the owning contract before continuing.
+- Before stopping a Work Item, apply the Intervention Control rules in `AGENTS.md`. Evidence/prerequisite
+  waits use `intervention.type = none` and may remain blocked. Cross-workspace work uses an outbox/intake
+  handoff and never asks the primary user. Only owner decisions, environment provisioning, release approval,
+  or genuine user-choice ambiguity may create a pending intervention.
 - Verify the narrowest stable business boundary. Broaden only for confirmed cross-Owner risk or project gates.
 - Reuse valid evidence and inspect aggregate containment before repeating checks.
 - Keep one canonical PRD, design, Spec, Test Flow, Todo, review, and delivery artifact for each topic.

@@ -39,6 +39,38 @@ minimum evidence, clean up run-created temporary resources, and track diagnosis 
 - Track unrelated defects, debt, security findings, and acceptance gaps as follow-ups; prioritize blockers.
 - Continue the active subject after compaction; start a fresh session for an unrelated subject when supported.
 
+## Intervention control
+
+`blocked` and `intervention` are independent. A blocked task may be waiting for a prerequisite, test,
+Oracle, reconciliation, or evidence and must not be treated as a request for human input.
+
+Every active task/work item records a structured `intervention`:
+
+```json
+{"type":"none","status":"not-needed"}
+```
+
+Allowed types are `none`, `owner_decision`, `cross_workspace`, `environment_provision`,
+`release_approval`, and `user_choice`.
+
+Before asking anyone, the Agent MUST classify the blocker in this order:
+
+1. Waiting for a prerequisite, test, Oracle, reconciliation, or evidence -> `none`.
+2. Existing contract, AGENTS, SDD, Owner rule, or accepted intake determines one behavior -> `none`.
+3. The action is executable with local commands, existing tools, or the target workspace -> `none` or
+   `cross_workspace`.
+4. A target workspace must act -> `cross_workspace`; create an outbox/intake handoff and do not ask the
+   primary user.
+5. An external environment, credential, permission, or resource is unavailable to the Agent ->
+   `environment_provision`.
+6. A business, contract, security, or data Owner must choose a rule -> `owner_decision`.
+7. A release Owner must authorize a high-impact or irreversible operation -> `release_approval`.
+8. The user's goal, scope, or priority has multiple equivalent interpretations -> `user_choice`.
+
+Only types other than `none` may be pending human/external intervention. Natural-language text such as
+"confirm" or "please confirm" MUST NOT be used to infer intervention. `needs_human_confirmation` is a
+derived compatibility field and MUST NOT drive Agent decisions.
+
 ## Delegated roles
 
 The primary Agent keeps its session model and reasoning level. Authorized delegation selects one registered role:

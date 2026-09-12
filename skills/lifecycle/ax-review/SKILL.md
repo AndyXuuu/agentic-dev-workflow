@@ -14,6 +14,10 @@ result and use its Spec, Todo, and acceptance contracts as the source of truth.
   security, concurrency, migration, external effects, and recovery semantics.
 - Confirm each in-scope Requirement maps to a work item and Oracle, and each selected Oracle has business evidence.
 - Check that current artifacts contain accepted truth only and that the work packet is ready for merge or is blocked.
+- For every blocked Work Item, verify that the structured intervention matches the actual blocker. `none`
+  blockers must contain no confirmation request; `cross_workspace` must have outbox/intake evidence; pending
+  interventions must identify the correct authority and have verifiable close evidence. Recompute
+  `needs_human_confirmation` and reject mismatches.
 - Review compatibility, observability, deployment, rollback, and residual risk only when the changed boundary requires it.
 - Distinguish verified facts, assumptions, gaps, and follow-up debt.
 
