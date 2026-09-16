@@ -1,10 +1,22 @@
-# PRD
+# Outcome Contract
 
-## Goal
+Use this only when the selected L0/S1/S2 contract needs outcome discovery. It is not a mandatory stage for every
+change and is not a second source of truth.
+
+## Identity
+
+- ID:
+- Tier: L0 | S1 | S2
+- Owner:
+- Domain (S1/S2):
+- Status: draft | accepted | executing | blocked | done
+- Intervention: {"type":"none","status":"not-needed"}
+
+## Observable goal
 
 ## Background
 
-## Terminology Delta
+## Actors and terminology
 
 Apply the registration threshold from `AGENTS.md`. Reuse existing Concept IDs without copying the
 complete registry. State `none` when the task adds or changes no independently identified/lifecycled,
@@ -17,36 +29,29 @@ Local fields/helpers/types, UI-only states, derived attributes, single-Owner imp
 and standard technical terms remain ordinary prose unless they cross the registration threshold.
 
 
-## Verified Baseline / Evidence Gaps
+## Verified baseline and evidence gaps
 
-## Assumption Disposition
+## Assumptions and decisions
 
 Material premises must end as verified fact, explicit user decision/constraint, or removal with
-dependent scope cleaned up before this PRD becomes an implementation input. Any remaining working
+dependent scope cleaned up before this contract becomes an implementation input. Any remaining working
 hypothesis must be non-material, harmless, reversible, unable to affect behavior or risk, and have
 a checkpoint.
 
 | Premise | Material impact | Disposition / evidence | Checkpoint |
 | --- | --- | --- | --- |
 
-## In Scope
+## In scope
 
-## Out of Scope
+## Out of scope
 
-## Users / Actors
+## Observable acceptance
 
-## User Flow
+1.
 
-## Functional Requirements
+## Verification
 
-## Non-Functional Requirements
+- Command or evidence:
+- Expected result:
 
-For security requirements, state the protected asset, threat or failure, attacker capability,
-trust boundary, and observable guarantee. Do not promote a stronger possible defense into scope
-without an explicit decision; keep mandatory project security baselines separate from this scope.
-
-## Acceptance Criteria
-
-## Open Questions
-
-## Risks
+## Risks and escalation triggers

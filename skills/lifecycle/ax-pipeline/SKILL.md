@@ -1,42 +1,52 @@
 ---
 name: ax-pipeline
-description: Route non-trivial work through requirements, SDD for DDD, architecture, implementation, acceptance, and delivery.
+description: Route work through the smallest accepted contract, implementation, evidence, and delivery review.
 ---
 
-# Software Engineering Pipeline
+# Contract-First Pipeline
 
-Use one critical path. Select Fast Path for explicit, local, low-risk work; otherwise use this workflow.
+Use one critical path. Route every change to exactly one tier before implementation:
+
+- **L0 / Local** — one Owner, implementation-only, no observable or public/persistent boundary change;
+- **S1 / Slice** — one Domain/Owner and one independently executable outcome;
+- **S2 / Boundary** — cross-Owner/Domain or any material API, data, permission, security, migration,
+  concurrency, recovery, external-effect, release, or model-boundary change.
+
+The selected contract is the source of truth. Do not begin with a larger requirements, design, or test package unless
+the selected tier requires it.
 
 ## Route
 
-1. Read `AGENTS.md`, identify the primary Owner, and select the required Skills.
-2. For a new project, establish its Owner with `ax-project-bootstrap` first.
-3. Determine whether the project adopts SDD for DDD. Without adoption, use the project's canonical contract.
-   With adoption, delegate Domain routing, Spec status, Change Delta, Logic Flow, Work Packet, Todo projection,
-   and reconciliation to `ax-sdd`.
-4. Consume the SDD result (`out-of-sdd`, `accepted`, `gap`, or `blocked`) as the contract source.
+1. Read project `AGENTS.md`, identify the Owner, and select the smallest tier.
+2. For L0, record goal, Owner, scope, smallest acceptance check, verification, assumptions, and intervention.
+3. For S1, accept a Slice Contract with goal, in/out scope, Owner, acceptance, verification, assumptions, and
+   intervention. Read only the direct evidence needed by that slice.
+4. For S2, accept a Boundary Contract with affected Owners/Domains, material decisions, changed boundaries, impact,
+   acceptance, verification, recovery, and intervention. Load architecture and domain Skills only for named risks.
+5. If the project adopts SDD, use `ax-sdd` to route the contract and report the tier/read level/files read.
 
 ## Stages
 
-1. Route the risk and Owner.
-2. Clarify requirements with `ax-prd` when the canonical contract is missing or incomplete.
-3. Design with `ax-arch` for ownership, contract, data, security, concurrency, migration, or recovery decisions.
-4. Implement with `ax-dev` and affected discipline Skills.
-5. Accept against the project contract or SDD Test Flow and Oracle.
-6. Review and deliver when the changed risk requires it.
+1. Route the boundary and Owner.
+2. Write or accept the selected contract.
+3. Resolve only assumptions that the selected contract depends on.
+4. Design with `ax-arch` only for accepted ownership, contract, data, security, concurrency, migration, or recovery
+   decisions.
+5. Implement with `ax-dev` and affected discipline Skills.
+6. Verify the observable acceptance in the selected contract.
+7. Review and deliver when the changed boundary requires it.
 
 ## Controls
 
-- Keep current artifacts factual and active work in the SDD Work Packet.
-- Stop only the dependent path when a material requirement, ownership, contract, data, security, or feasibility
-  decision changes; update the owning contract before continuing.
-- Before stopping a Work Item, apply the Intervention Control rules in `AGENTS.md`. Evidence/prerequisite
-  waits use `intervention.type = none` and may remain blocked. Cross-workspace work uses an outbox/intake
-  handoff and never asks the primary user. Only owner decisions, environment provisioning, release approval,
-  or genuine user-choice ambiguity may create a pending intervention.
-- Verify the narrowest stable business boundary. Broaden only for confirmed cross-Owner risk or project gates.
-- Reuse valid evidence and inspect aggregate containment before repeating checks.
-- Keep one canonical PRD, design, Spec, Test Flow, Todo, review, and delivery artifact for each topic.
+- Keep one active contract per change. Project documents and generated outputs are derived projections; project
+  security or release gates may add evidence without changing the active contract.
+- Stop only the dependent contract when a decision is unresolved. Unrelated L0/S1 work continues.
+- Escalate S1 to S2 before continuing when implementation discovers an S2 trigger.
+- Apply the structured intervention rules in `AGENTS.md` to every active contract. Evidence and prerequisite waits use
+  `{"type":"none","status":"not-needed"}`; only real authority, environment, release, or user-choice blockers
+  create pending intervention.
+- Verify the narrowest stable business boundary. Broaden only for a named S2 trigger or project gate.
+- Do not create duplicate requirements, design, planning, or test documents to imitate a larger tier.
 
-The `ax-sdd` Skill and its model reference own all SDD-for-DDD semantics and fields. This Skill owns lifecycle
-ordering only; SDD tooling and lifecycle state remain owned by `ax-sdd` and the project.
+The selected contract owns routing and acceptance. Project tooling owns commands, generators, validators, bundlers,
+archives, and release gates.

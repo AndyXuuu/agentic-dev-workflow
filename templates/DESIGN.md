@@ -1,40 +1,27 @@
-# Design
+# Boundary Design
 
-## Summary
+Use this only for an S2 Boundary Contract or when an L0/S1 contract names a real design decision. It is not required
+for a local change or a one-item slice that has no boundary decision.
 
-## Terminology Contract
+## Contract
 
-Consume the accepted terminology delta and only the existing registry entries needed by this design.
-Use canonical labels for registered concepts. Apply the `AGENTS.md` threshold before introducing a
-new public, persistent, cross-Owner, security, or independently identified concept; local design
-names and standard technical terms do not require registration.
+- Contract ID:
+- Tier: S1 | S2
+- Owner(s):
+- Decision status: proposed | accepted | blocked
 
-## Existing System
+## Verified current behavior
 
-## Verified Facts / Assumption Disposition
+## Boundary and affected modules
 
-Do not encode an unresolved material assumption in the design. Resolve it as verified evidence or
-an explicit user decision, or remove it and clean up the dependent proposal. Record only
-non-material, harmless working hypotheses with a checkpoint.
+## Data and contracts
 
-## Affected Modules
+## DDD decisions
 
-## Proposed Structure
+## Security, concurrency, and external effects
 
-## Data Flow
+## Migration, recovery, and rollback
 
-## API / Contract Changes
+## Reuse and duplication check
 
-## Persistence / Migration
-
-## Reuse and Duplication Check
-
-## Failure Modes
-
-When security affects the accepted task, record the confirmed protected asset, threat or failure,
-attacker capability, trust boundary, claimed guarantee, and residual risk here. Do not design a
-stronger attacker model or new approval/integrity mechanism unless it is an accepted requirement.
-
-## Rollback Plan
-
-## Implementation Plan
+## Verification impact

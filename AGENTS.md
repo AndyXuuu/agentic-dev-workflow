@@ -42,9 +42,9 @@ minimum evidence, clean up run-created temporary resources, and track diagnosis 
 ## Intervention control
 
 `blocked` and `intervention` are independent. A blocked task may be waiting for a prerequisite, test,
-Oracle, reconciliation, or evidence and must not be treated as a request for human input.
+acceptance, reconciliation, or evidence and must not be treated as a request for human input.
 
-Every active task/work item records a structured `intervention`:
+Every active contract records a structured `intervention`:
 
 ```json
 {"type":"none","status":"not-needed"}
@@ -55,7 +55,7 @@ Allowed types are `none`, `owner_decision`, `cross_workspace`, `environment_prov
 
 Before asking anyone, the Agent MUST classify the blocker in this order:
 
-1. Waiting for a prerequisite, test, Oracle, reconciliation, or evidence -> `none`.
+1. Waiting for a prerequisite, verification, acceptance, reconciliation, or evidence -> `none`.
 2. Existing contract, AGENTS, SDD, Owner rule, or accepted intake determines one behavior -> `none`.
 3. The action is executable with local commands, existing tools, or the target workspace -> `none` or
    `cross_workspace`.
@@ -119,21 +119,30 @@ Use the role's declared model and effort. Keep delegation bounded by an independ
 - Lifecycle Skills own `ax-prd`, `ax-arch`, `ax-dev`, `ax-review`, and `ax-pipeline` stages.
 - Domain Skills add affected decisions through `ax-frontend`, `ax-backend`, and `ax-structure-review`.
 - Repository Skills own Git, project bootstrap/adaptation, and adopted SDD boundaries.
-- In adopted SDD projects, use the Domain Index as the navigation graph and read the selected Domain's smallest
-  sufficient closure. Use DDD to shape bounded contexts, aggregates, services, events, invariants, and dependency
-  direction; use SDD to constrain the Agent's observable behavior, change delta, ownership, and acceptance.
-- Apply progressive disclosure: read project rules, the SDD manifest, and Domain Index first; load one Domain's
-  direct closure only when its behavior contract changes; load DDD model details or the full SDD model only for
-  boundary, invariant, cross-context, migration, validation, or rule-maintenance decisions. Report actual reads.
-- Keep active changes in the Git-ignored work packet; reconcile current artifacts, projections, and traceability
-  atomically; give each Requirement one Domain Owner and one owned Test Flow; run the existing SDD validation
-  entrypoint once.
+- In adopted SDD projects, use one selected contract as the active source of truth. DDD shapes bounded contexts,
+  aggregates, services, events, invariants, and dependency direction; SDD constrains the selected contract's
+  observable behavior, ownership, boundary, assumptions, intervention, and acceptance.
+- Route every non-trivial task before implementation:
+  - **L0 / Local**: one Owner, implementation-only, no observable behavior or public/persistent boundary change.
+  - **S1 / Slice**: one Domain/Owner and one independently executable observable outcome.
+  - **S2 / Boundary**: cross-Owner/Domain or any public API, persistence, data, permission, identity, payment,
+    security, migration, generated output, external effect, concurrency/recovery, release, or model-boundary change.
+- L0 records goal, Owner, scope, smallest acceptance check, verification, assumptions, and intervention. S1 uses a
+  Slice Contract. S2 uses a Boundary Contract. Do not create additional planning, traceability, or test documents to
+  satisfy the old SDD shape; project security or release gates may add evidence without changing the active contract.
+- Read only the selected contract's closure: R0 routes; R1 supports a Slice Contract; R2 supports a Boundary
+  Contract; R3 is reserved for explicit system-wide integrity, migration, validator, or ownership-conflict review.
+  Report the tier, read level, and actual files read.
+- An incomplete Domain or PRD is context, not a gate. An unresolved decision blocks only the dependent contract.
+  Escalate S1 to S2 when implementation discovers an S2 trigger. Keep unrelated L0/S1 work moving.
+- Use the project's existing validation entrypoint when its selected contract or release gate requires it. Project
+  documents and generated projections are derived from the active contract, not competing sources.
 - Synchronize registered projects with `sync_rules: true` only. Verify each repository root, rules, branch,
   upstream, and working-tree state, and keep its changes, validation, commit, and synchronization independent.
 - For new projects, inspect the registered scaffold catalog, confirm target, stack, security, and license,
   then use the official generator to copy the complete baseline into a new target.
-- Before implementation, identify the canonical behavior contract and route requirement, architecture,
-  implementation, acceptance, and delivery through the selected lifecycle.
+- Before implementation, identify the selected contract, Owner, smallest change, and verification plan. Do not invent
+  a larger contract to fill unrelated gaps.
 - Keep protocol/UI controllers at boundaries and business rules in domain/service Owners. Accept narrow boundary
   interfaces and return concrete structured results; prefer composition.
 - Use timeouts and bounded backoff retries for safe/idempotent or reconciled external operations. Preserve causes.
@@ -165,7 +174,7 @@ remain stable:
 
 ## Acceptance and delivery
 
-- Derive business acceptance from the accepted Spec, Requirement, Oracle, Logic Flow, Test Flow, or project contract.
+- Derive business acceptance from the selected contract or project contract at the selected tier.
 - Design each test around an observable business fact, stable public contract, domain invariant, security boundary,
   migration result, or confirmed regression. Treat the test subject as the behavior and its oracle, not the method,
   helper, class, component, call order, or internal implementation structure.

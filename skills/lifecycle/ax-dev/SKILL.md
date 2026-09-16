@@ -1,6 +1,6 @@
 ---
 name: ax-dev
-description: Implement and verify accepted requirements and design for non-trivial code changes.
+description: Implement and verify the selected contract and design for non-trivial code changes.
 ---
 
 # Development
@@ -9,14 +9,14 @@ Implement the accepted contract and design. Keep one active acceptance criterion
 
 ## Handoff
 
-In a project adopting SDD for DDD, consume the executable `ax-sdd` result. `ax-dev` owns implementation only;
-Spec grading, Requirement and Oracle definition, Work Packets, and Todo state remain with `ax-sdd`.
+In a project adopting SDD for DDD, consume the accepted L0, S1, or S2 contract from `ax-sdd`. `ax-dev` owns
+implementation only; contract routing and acceptance remain with the selected contract and project gates.
 
 Before editing, confirm the accepted behavior/design, affected Owners and callers, reusable logic, acceptance
 entrypoint, and resolved material assumptions. Return the dependent path when any boundary is missing.
 
-Define tests from the accepted business result and an independent oracle. Keep one business-level test when internal
-methods, helpers, classes, or components implement the same behavior; add a narrower test only for a distinct stable
+Define verification from the selected contract's observable result. Keep one business-level check when internal
+methods, helpers, classes, or components implement the same behavior; add a narrower check only for a distinct stable
 contract, invariant, security boundary, migration, or confirmed regression.
 
 ## Implementation

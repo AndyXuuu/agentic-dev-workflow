@@ -11,8 +11,8 @@ boundary.
 ## Route
 
 Read `AGENTS.md`, the target Owner, nearby callers, and the narrowest acceptance entrypoint. Use Fast Path for
-local low-risk changes. In an SDD-for-DDD project, place stable user behavior in the SDD Test Flow and consume
-the `ax-sdd` handoff as the source for requirements and acceptance plans.
+local low-risk changes. In an SDD-for-DDD project, consume the selected `ax-sdd` contract as the source for user
+behavior and acceptance; create additional acceptance documentation only when that contract or the project gate requires it.
 
 ## Boundaries
 

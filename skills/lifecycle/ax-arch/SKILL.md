@@ -5,8 +5,9 @@ description: Design module boundaries, data flow, contracts, migrations, and rec
 
 # Architecture
 
-Design a maintainable change from verified current code. In a project adopting SDD for DDD, consume the `ax-sdd`
-route and add only missing architecture decisions; keep SDD artifacts as the source for their concerns.
+Design a maintainable change from verified current code. In a project adopting SDD for DDD, consume the selected
+`ax-sdd` contract and add only architecture decisions named by that contract; do not open a larger design flow for
+an L0 or S1 change.
 
 ## Discovery
 
@@ -19,7 +20,7 @@ route and add only missing architecture decisions; keep SDD artifacts as the sou
 ## DDD architecture
 
 - Model bounded contexts, aggregates, invariants, events, ports, and dependency direction from business evidence.
-- Record material model decisions in the accepted SDD Architecture/SPEC/Contract/Data artifact.
+- Record material model decisions in the accepted S2 Boundary Contract or its named project artifact.
 - Keep application orchestration thin and protect aggregate invariants at the aggregate boundary.
 - Treat deployment boundaries as optional evidence, not a definition of a bounded context.
 

@@ -99,6 +99,8 @@ templates/
   PRD.md
   DESIGN.md
   DELIVERY.md
+  SDD_SLICE.md
+  SDD_BOUNDARY.md
 scaffolds/
   catalog.tsv
   admin-dashboard/
@@ -133,43 +135,22 @@ directory, and only exposes the final target after validation succeeds.
 ## Specification-Driven Development for DDD
 
 `$ax-sdd` is an opt-in Specification-Driven Development (SDD) control layer for building a
-Domain-Driven Design (DDD) model. DDD defines the concrete business behavior and architecture
-(bounded contexts, entities, aggregates, services, events, and invariants). SDD records the
-observable contract and constrains Agent changes, implementation scope, and acceptance; it does not
-replace DDD or make SDD Domains synonymous with DDD bounded contexts. It defines the document model
-and editing rules only:
+Domain-Driven Design (DDD) model. DDD defines business behavior and architecture; SDD defines the
+smallest active contract that makes Agent work executable, owned, observable, and verifiable. SDD
+does not make Domains synonymous with bounded contexts and does not require a full document set for
+every task.
 
-DDD modeling, SDD specification, and implementation evolve together. Implementation feedback may
-refine the DDD model, but behavior, boundary, invariant, contract, or acceptance changes return
-through an accepted SDD Delta before implementation continues.
+Every non-trivial task selects exactly one tier before implementation:
 
-- inspect `sdd/index/domains.json` to match one Domain;
-- use progressive disclosure: read project rules, the manifest, and Domain Index first; load one Domain's direct
-  closure only when its behavior changes, and load full DDD/SDD model guidance only for boundary, invariant,
-  cross-context, migration, validation, or rule-maintenance decisions;
-- start a new SDD with one general-purpose Domain and split only when an independent business outcome,
-  distinct DDD model/invariant boundary, and traceable Owner exist; lifecycle, acceptance, data, coupling,
-  and change/release evidence strengthen the case, while independent deployment is optional;
-- read that Domain's Metadata, PRD, SPEC, Logic Flow, Test Flow, Dictionary terms, direct technical
-  dependencies, Requirements, and Acceptance Boundaries;
-- for current-state maintenance, update canonical Domain documents and keep traceability and projections consistent; for an active behavior change, keep its plan/tasks/progress in the work packet and update current Artifacts only when the whole change closes;
-- use the project's existing validation commands when the project provides them.
+- **L0 / Local** — one Owner, implementation-only, no observable or public/persistent boundary change;
+- **S1 / Slice** — one Domain/Owner and one independently executable observable outcome, using a Slice Contract;
+- **S2 / Boundary** — cross-Owner/Domain or any material API, data, permission, security, migration, generated,
+  external-effect, concurrency/recovery, release, or model-boundary change, using a Boundary Contract.
 
-DDD detail is loaded by need: simple CRUD records only behavior, data constraints, and acceptance;
-business-rule models add Aggregate/invariant/consistency boundaries; cross-context work adds Context
-Map and Integration Event contracts. The route reports its read level (`R0`–`R3`) and actual files.
-
-An adopted SDD replaces, rather than duplicates, each previous canonical document inside its
-declared boundary. Migration remains draft until old handwritten copies are retired, linked, or made
-checked generated projections. Source code and runtime evidence remain implementation/evidence.
-
-`ax-sdd` provides no CLI, generator, context command, validator, or bundler. It does not replace
-`$ax-pipeline` or archive implementation history. During an active change, the Git-ignored
-`sdd/work/<change-id>.json` is the single SDD-owned source for the accepted plan, tasks, current
-progress, Change Delta, and reconciliation state; Agent-native Todo is only
-its rebuildable projection. After the complete change is accepted, implemented, reconciled and
-merged back into current Spec/Flow/Test/Traceability, the work packet is deleted. Document
-inspection never proves implementation behavior.
+The selected contract is the only normative source for that change. It contains goal, scope, acceptance, verification,
+assumptions, and structured intervention. A draft Domain or incomplete PRD is context, not a gate; only a contract
+that depends on an unresolved decision is blocked. Read levels R0–R3 are selected by the contract's boundary, and
+actual files read are reported. Project documents, tests, and generated outputs are derived evidence.
 
 ## Install
 
@@ -219,14 +200,14 @@ $ax-pipeline
   -> completes delivery review when the boundary requires it
 ```
 
-When intentionally working stage by stage, use `$ax-prd` -> `$ax-arch` -> `$ax-dev` plus the affected
-domain Skill -> acceptance from the accepted Spec/Test Flow or project contract -> `$ax-review`.
-`$ax-structure-review` remains an optional, explicitly requested structure audit.
+When intentionally working stage by stage, select the active contract first, then use `$ax-prd` only for missing
+outcome information, `$ax-arch` only for named boundary decisions, `$ax-dev` for implementation, and `$ax-review`
+for delivery evidence. `$ax-structure-review` remains an optional, explicitly requested structure audit.
 
-For a project that explicitly adopts SDD for DDD development, use `$ax-sdd` in supporting mode to route a Domain,
-review the current Spec, create/freeze the SDD work packet, project it to Agent Todo, and reconcile
-the final current artifacts. SDD for DDD does not provide a validator, generator, CLI, export command,
-or second lifecycle; use the project's existing SDD/projection validation entrypoint when required.
+For a project that explicitly adopts SDD for DDD development, use `$ax-sdd` to select and accept one L0, S1, or S2
+contract. The selected contract is the only normative source for the change; project documents, tests, and generated
+outputs are derived evidence. SDD does not provide a validator, generator, CLI, export command, or second lifecycle;
+use the project's existing validation entrypoint when the selected contract or project gate requires it.
 
 To generate or refresh a thin project-specific adapter Skill:
 

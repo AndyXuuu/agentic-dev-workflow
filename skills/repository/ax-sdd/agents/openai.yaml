@@ -1,4 +1,4 @@
 interface:
-  display_name: "AX SDD for DDD"
-  short_description: "Constrain DDD model work with Specification-Driven Development"
-  default_prompt: "Use $ax-sdd to constrain DDD work: identify business behavior and model boundaries, record observable specifications and deltas, and verify ownership and acceptance. Start with one general SDD Domain; split only with an independent outcome, distinct model or invariant boundary, and a traceable owner."
+  display_name: "AX SDD Contracts"
+  short_description: "Route DDD work through the smallest accepted contract"
+  default_prompt: "Use $ax-sdd to select exactly one L0, S1, or S2 contract for this DDD change. Define its Owner, observable goal, scope, acceptance, verification, assumptions, intervention, and only the evidence needed by that tier."

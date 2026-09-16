@@ -11,8 +11,8 @@ the checks relevant to the changed boundary.
 ## Route
 
 Read `AGENTS.md`, the worktree, target Owner, nearby callers, and the narrowest acceptance entrypoint. Use Fast
-Path for local low-risk changes. In an SDD-for-DDD project, consume the `ax-sdd` handoff as the source for
-requirements, architecture, acceptance, and work packets.
+Path for local low-risk changes. In an SDD-for-DDD project, consume the selected `ax-sdd` contract as the source for
+requirements, architecture, acceptance, and any S2 boundary evidence.
 
 ## Boundaries
 

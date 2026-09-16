@@ -1,4 +1,4 @@
 interface:
   display_name: "AX Delivery Review"
   short_description: "Review requirement fit, architecture, acceptance evidence, and delivery risk"
-  default_prompt: "Use $ax-review to perform a pre-delivery review and assess residual risk."
+  default_prompt: "Use $ax-review to review the selected L0, S1, or S2 contract against observable evidence, intervention state, residual risk, and rollback."

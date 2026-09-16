@@ -1,25 +1,21 @@
-# Delivery
+# Delivery Evidence
 
-## Change Summary
+## Contract
 
-## Requirement Match
+- Contract ID:
+- Tier: L0 | S1 | S2
+- Owner:
+- Status: ready | blocked | done
+- Intervention: {"type":"none","status":"not-needed"}
 
-## Design Match
+## Observable acceptance
 
-## Assumption Disposition
+## Evidence collected
 
-List each material premise as verified fact, explicit user decision/constraint, or removed with its
-dependent work cleaned up. No unresolved material assumption may be reported as delivered behavior,
-a current fact, or a persistent follow-up.
+## Changed boundary and residual risk
 
-## Tests Run
+## Assumptions and unresolved blockers
 
-## Migration / Release Notes
-
-## Risks
-
-For security-related changes, distinguish the accepted guarantee from residual defenses not in
-scope. Do not report a metadata label, self-attributed approver, or local bundle digest as a
-stronger security property than the evidence supports.
+## Migration / release / recovery notes
 
 ## Rollback
