@@ -1,5 +1,7 @@
 # Agentic Development Workflow (v2)
 
+> **User Guide (Installation, Multi-Project Rule Sharing & Everyday Prompts)**: [`docs/USAGE.md`](docs/USAGE.md)
+
 > This README is a non-normative overview. [`agent/rules/AGENTS.md`](agent/rules/AGENTS.md) owns global engineering gates; an explicitly invoked Skill owns its task-specific workflow. Examples here never override either source.
 
 **A framework-agnostic Spec-Driven Development (SDD) control plane, modular Skill library, machine-checked quality gates, and engineering toolset for AI coding agents.**
@@ -45,6 +47,8 @@ User Request
 All assets are organized under `agent/` so the kit stays tool-agnostic and self-contained:
 
 ```text
+docs/
+└── USAGE.md                      # Step-by-step installation, multi-project rule sharing & CLI guide
 agent/
 ├── rules/
 │   └── AGENTS.md                 # Global engineering constitution & per-turn hard constraints
@@ -112,10 +116,12 @@ agent/bin/ax-seg build /path/to/your-repo
 node agent/tools/sdd-graph/serve.mjs --help
 ```
 
-### 4. Adopt in Your Own Coding Agent Environment
-1. Copy or symlink [`agent/rules/AGENTS.md`](agent/rules/AGENTS.md) as your global agent rules file (Claude Code, Codex, Antigravity, or Cursor).
-2. Copy or symlink the Skills you need from `agent/skills/` into your agent's global skills directory.
-3. In any target repository, invoke `ax-project-adapter` ([`agent/skills/repository/ax-project-adapter/SKILL.md`](agent/skills/repository/ax-project-adapter/SKILL.md)) to generate a lean project-specific `AGENTS.md` covering only local stack, owners, generated boundaries, and verification commands.
+### 4. Adopt Across Multiple Projects (Single Rule Source)
+1. Clone this repository **once** (e.g., `~/agentic-dev-workflow`) and symlink [`agent/rules/AGENTS.md`](agent/rules/AGENTS.md) + `agent/skills/` into your coding agent (Claude Code, Codex, Antigravity, or Cursor).
+2. In each target repository, invoke `ax-project-adapter` ([`agent/skills/repository/ax-project-adapter/SKILL.md`](agent/skills/repository/ax-project-adapter/SKILL.md)) to generate a thin, delta-only project `AGENTS.md` (stack, owners, generated boundaries, and verification commands—never duplicating global rules).
+3. Track all managed repositories in a local registry copied from `agent/templates/PROJECT_REGISTRY.example.yaml` and audit conformance in one command with `node agent/bin/check-projects.mjs <registry.yaml>`.
+
+See the complete step-by-step walkthrough and copy-paste prompts in [`docs/USAGE.md`](docs/USAGE.md).
 
 ---
 
