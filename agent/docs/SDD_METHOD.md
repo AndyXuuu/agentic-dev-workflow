@@ -27,9 +27,10 @@ All projects share one SDD schema, directory layout, artifact taxonomy, and gate
 | Track | Use For | Output | Write Spec |
 | --- | --- | --- | --- |
 | **Fast Path** | Bugs, localized tweaks, non-sensitive config, docs; no business semantic change | One fix + same before/after evidence + 4-line report | No |
-| **SDD** | Business features/rules, I/O, external contracts, cross-domain semantics | `REQ→PRD→SPEC→Standard Artifacts→Code & Evidence` | Yes |
+| **SDD** | Business features/rules, I/O, external contracts, cross-domain semantics (including business-driven schema migrations) | `REQ→PRD→SPEC→Standard Artifacts→Code & Evidence` | Yes |
+| **Non-Business Execution Plan** | High-risk technical/legacy migrations, cutovers, or ops recovery with no business semantic change | Single-file execution plan (e.g., `docs/ops/<topic>-plan.md`, deleted/archived when done) | No (forbidden in `sdd/`) |
 
-When in doubt, use SDD. Fast Path is not mini-SDD, and SDD is not bloated Fast Path.
+When business boundaries are unclear, use SDD. Fast Path is not mini-SDD, and SDD is neither bloated Fast Path nor an engineering ticket queue: never create standalone `REQ` or `sdd/slices/` entries for pure technical migration plans, operational cutovers, or black-box test backfills (live-service test backfills attach directly to the protected domain's `sdd/specs/<domain>/{oracle,test}.md`).
 
 ## 2 Artifact Chain (`L0–L4`)
 

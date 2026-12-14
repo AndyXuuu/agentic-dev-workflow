@@ -14,8 +14,11 @@ Specs record current truth only (current behavior and current design)—never ch
 SDD engineering must remain complete: business behavior always follows this Skill's artifact chain, acceptance rules, and gates. Never reduce SDD's spec, Flow, contract, test, or evidence requirements based on project phase or "feature-level checks".
 
 ## When to Use / Not Use
-Use for: changes to business features, business rules, inputs/outputs, external contracts, or cross-Owner business semantics.
-Do not use for: bug fixes, local implementation tweaks, or dependency/config adjustments—use Fast Path (one fix + one reproducible piece of evidence + short report).
+Use for: changes to business features, business rules, inputs/outputs, external contracts, or cross-Owner business semantics (any business-driven DB migration lives inside that business SDD's L3 `DATA` artifact or S2 migration section).
+Do not use for:
+- Bug fixes, local implementation tweaks, or dependency/config adjustments—use Fast Path (one fix + one reproducible piece of evidence + short report);
+- Pure technical migration plans, traffic cutovers, or operational recovery that do not alter business semantics—use a single-file execution plan (e.g., `docs/ops/<topic>-plan.md`, deleted/archived when finished) and **never create standalone `REQ` or `sdd/slices/`**;
+- Backfilling black-box tests for live services—attach criteria and test cases directly to the protected domain's `sdd/specs/<domain>/{oracle,test}.md` (or reverse-align that domain spec if missing), and **never create a standalone "testing SDD" slice**.
 
 ## Artifact Chain and Fixed Outputs
 L0 REQ (intent & source) -> L1 PRD (optional: domain structure) -> L2 SPEC (single source of behavioral truth) -> L3 projections (ORACLE/TEST/DATA/CONTRACT/FLOW/MODULE) -> L4 evidence (DELIVERY). Conflicts are resolved in favor of L2; never edit specs to match code.

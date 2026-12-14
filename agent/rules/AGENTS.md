@@ -5,8 +5,9 @@ Global cross-project engineering rules, injected on every session. This file con
 ## 1 Track Selection
 
 - **Default: Fast Path**: bug fixes, localized changes, docs/comments/formatting, non-sensitive config. Output = one fix + one reproducible piece of evidence + a 4-line report (root cause / change / evidence / residual risk).
-- **SDD**: business features/rules, I/O contracts, cross-Owner changes, auth/billing/security boundaries, data models/migrations, release mechanics. Output = the S1 five-artifact minimum (`REQ`/`SPEC`/`ORACLE`/`TEST`/`DELIVERY`); L1 PRD and L3 sub-artifacts only when triggered—never create empty docs.
-- When in doubt, use SDD. Fast Path is not "mini-SDD"; SDD is not for quick bug fixes.
+- **SDD (business specs only)**: business features/rules, I/O contracts, cross-Owner business semantics, auth/billing/security boundaries, and business-driven data model/migration changes. Output = the S1 five-artifact minimum (`REQ`/`SPEC`/`ORACLE`/`TEST`/`DELIVERY`); L1 PRD and L3 sub-artifacts only when triggered—never create empty docs.
+- **Non-business high-risk engineering & test backfills (no standalone SDD)**: pure technical/legacy migration plans, traffic cutovers, and operational recovery that do not alter external business semantics use a single-file execution plan (e.g., `docs/ops/<topic>-plan.md` covering phases, gates, stop conditions, and rollback; delete or archive once complete); backfilling black-box tests for live services attaches directly to the protected domain's `sdd/specs/<domain>/{oracle,test}.md`. **Never create a standalone `REQ` or `sdd/slices/` for migration plans, ops cutovers, or test-only backfills.**
+- When business boundaries are unclear, use SDD. Fast Path is not "mini-SDD"; SDD is not for quick bug fixes or one-off engineering execution plans.
 - **Escalation**: if implementation uncovers a contract, auth, data, cross-Owner, or external side-effect boundary → stop, switch to SDD, or request approval.
 
 ## 2 Boundaries & Authority
