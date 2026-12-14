@@ -64,7 +64,7 @@ agent/
 │   ├── REQ.md, PRD.md, SDD_SLICE.md, SDD_BOUNDARY.md, SPEC_DOMAIN.md, SDD_MIGRATION.md
 │   ├── DESIGN.md, DATA_MODEL.md, LOGIC_FLOW.md, ORACLE.md, TEST_PLAN.md, FLOW_COVERAGE.md, DELIVERY.md
 │   └── AI_DEV_PLAYBOOK.md, DOMAIN_AGENTS.md, DOMAINS.tsv, OPEN_ISSUES.md, REVIEW_RECORD.md, RULE_FEEDBACK.md, PROJECT_REGISTRY.example.yaml
-├── bin/                          # 10 zero-dependency CLI validators & helpers
+├── bin/                          # 9 zero-dependency CLI validators & helpers
 │   ├── validate-skills.sh        # Validates skills/catalog.tsv & SKILL.md YAML frontmatter
 │   ├── validate-sdd.mjs          # SDD v2 artifact, traceability & G0–G7 gate validator
 │   ├── check-flow-tests.mjs      # Enforces FLOW/ACC black-box test rules (includes --self-test)
@@ -73,12 +73,10 @@ agent/
 │   ├── check-domains.sh          # Verifies multi-domain ownership boundaries
 │   ├── check-projects.mjs        # Checks registered repos against SDD structural conformance
 │   ├── release-preflight.sh      # Pre-release verification helper
-│   ├── ax-seg                    # Wrapper for Software Engineering Graph (SEG)
-│   └── ax-radar                  # Wrapper for Daily Developer & Demand Radar
-└── tools/                        # 3 standalone engineering tools
+│   └── ax-seg                    # Wrapper for Software Engineering Graph (SEG)
+└── tools/                        # 2 standalone engineering tools
     ├── seg/                      # Software Engineering Graph (traces REQ → ACC → TEST → Code symbols)
-    ├── sdd-graph/                # Interactive HTML viewer for SDD flows & code modules
-    └── daily-radar/              # Zero-dependency Node.js CLI fetching 30 public tech/SaaS/demand feeds
+    └── sdd-graph/                # Interactive HTML viewer for SDD flows & code modules
 ```
 
 ---
@@ -112,9 +110,6 @@ agent/bin/ax-seg build /path/to/your-repo
 
 # Interactive SDD & code-module graph visualizer
 node agent/tools/sdd-graph/serve.mjs --help
-
-# Zero-dependency daily developer, SaaS revenue & demand intelligence radar
-agent/bin/ax-radar --fetch-only
 ```
 
 ### 4. Adopt in Your Own Coding Agent Environment
@@ -130,7 +125,7 @@ If you used an earlier v1 checkout of this repository, note the following intent
 
 - **Host-Agnostic Layout (`agent/`)**: Replaced Codex-specific `profiles/`, `agents/openai.yaml` metadata, and `~/.codex/` install scripts (`bin/install.sh`, `apply-global-agent.sh`, `uninstall.sh`) with a clean, portable `agent/` layout usable across Claude Code, Codex, Antigravity, and Cursor.
 - **Full English Primary Language**: Translated all rules, methodology docs, 21 templates, and 17 modular Skills into English for universal adoption.
-- **Upgraded to SDD v2 + Machine Validators**: Added `validate-sdd.mjs`, `check-flow-tests.mjs`, `ax-test` (black-box FLOW testing), `ax-domains`, `ax-coordination`, `ax-release`, `ax-new`, `ax-seg`, `sdd-graph`, and `ax-radar`.
+- **Upgraded to SDD v2 + Machine Validators**: Added `validate-sdd.mjs`, `check-flow-tests.mjs`, `ax-test` (black-box FLOW testing), `ax-domains`, `ax-coordination`, `ax-release`, `ax-new`, `ax-seg`, and `sdd-graph`.
 - **Retired Legacy/Org-Specific Pieces**: Removed the deprecated `scaffolds/admin-dashboard` (`ax-project-bootstrap`), company-specific `integrations/tapd-query`, and `agent-workflow-measurement`.
 
 ---

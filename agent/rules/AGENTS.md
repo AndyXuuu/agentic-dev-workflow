@@ -1,6 +1,6 @@
 # Agentic Development Workflow Rules
 
-Personal cross-project engineering rules (`~/.dsh/AGENTS.md`), injected on every session. This file contains **per-turn decision rules only**; load specialized details on demand via Skills (see "Task-Triggered Loading"). Project `AGENTS.md` files may define stricter or more specific constraints, adding deltas only.
+Global cross-project engineering rules, injected on every session. This file contains **per-turn decision rules only**; load specialized details on demand via Skills (see "Task-Triggered Loading"). Project `AGENTS.md` files may define stricter or more specific constraints, adding deltas only.
 
 ## 1 Track Selection
 

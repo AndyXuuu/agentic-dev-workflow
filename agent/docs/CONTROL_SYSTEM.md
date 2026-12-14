@@ -165,7 +165,7 @@ A green control-plane check only proves the kit itself is internally consistent�
 | Constitution | ✅ | `agent/rules/AGENTS.md` covering Fast Path vs. SDD, startup routine, and hard boundaries |
 | Procedures | ✅ | 17 modular Skills verified by `validate-skills.sh`, covering SDD, backend/frontend, testing, domains, coordination, and release |
 | Artifacts | ✅ | 21 L0–L4 SDD, review, domain, and playbook templates under `agent/templates/` |
-| Mechanisms | ✅ | `validate-sdd` / `validate-skills` / `check-flow-tests` / `queue` / `new-contract` / `check-domains` / `release-preflight` / `ax-seg` / `ax-radar` |
+| Mechanisms | ✅ | `validate-sdd` / `validate-skills` / `check-flow-tests` / `queue` / `new-contract` / `check-domains` / `release-preflight` / `ax-seg` |
 | Registry | ✅ | `PROJECT_REGISTRY.example.yaml` (`id`/`path`/`owner`) + `check-projects` validates fields and Git root and derives `sdd_schema` |
 | Metrics | ⚠️ **Project-side only** | Metric scripts are maintained per project; no cross-project metrics yet |
 | Onboarding checks | ⚠️ **Partial** | Registry checks cover `id`/`path`/`owner` and Git root; structure classification is output by `check-projects` |
