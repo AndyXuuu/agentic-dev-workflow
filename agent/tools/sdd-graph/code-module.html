@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Module · Package / File / Symbol</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body class="code-page">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Code Module <span class="sub">Package → File → Symbol</span></div>
+    <div class="controls"><a class="ctrl-link" id="modGraphLink" href="code.html">完整 Module 依赖</a><a class="ctrl-link" href="code.html">← Code Graph</a><a class="ctrl-link" href="index.html">SDD 图</a></div>
+  </header>
+  <div class="stats"><span id="modStat">加载中…</span></div>
+  <div id="modBreadcrumb" class="code-breadcrumb"></div>
+  <div id="modControls" class="code-controls">
+    <label><input type="checkbox" id="cbCalls" checked> Calls</label>
+    <label><input type="checkbox" id="cbImports"> Imports</label>
+    <select id="dirSelect"><option value="both">双向</option><option value="out">出向</option><option value="in">入向</option></select>
+    <label><input type="checkbox" id="cbOnly" checked> 只看相连</label>
+    <select id="zoomSelect"><option value="package">Package</option><option value="file">File</option><option value="symbol">Symbol</option></select>
+    <button id="matrixBtn" class="ctrl-link">Matrix</button>
+    <button id="resetBtn" class="ctrl-link">重置</button>
+  </div>
+  <main class="code-layout code-module-layout">
+    <aside id="modTree" class="code-tree" aria-label="模块文件树"></aside>
+    <section class="code-canvas"><svg id="modSvg" role="img" aria-label="模块包依赖图"></svg></section>
+    <aside id="modPanel" class="panel"></aside>
+  </main>
+  <script src="code-module-viewer.js"></script>
+</body>
+</html>

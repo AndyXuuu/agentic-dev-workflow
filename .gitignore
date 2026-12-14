@@ -1,8 +1,4 @@
 .DS_Store
-**/.DS_Store
-**/node_modules/
-**/dist/
-**/*.tsbuildinfo
-**/__pycache__/
-**/*.pyc
-/.local.env
+node_modules/
+agent/tools/seg/node_modules/
+inbox/

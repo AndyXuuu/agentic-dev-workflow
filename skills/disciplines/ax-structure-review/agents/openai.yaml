@@ -1,4 +1,0 @@
-interface:
-  display_name: "AX Code Structure Review"
-  short_description: "Review ownership, dependencies, oversized files, and local maintainability"
-  default_prompt: "Use $ax-structure-review to review the project structure and provide prioritized, evidence-based minimal improvements."

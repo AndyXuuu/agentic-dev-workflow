@@ -1,0 +1,34 @@
+---
+name: {{adapter-name}}
+description: Navigate {{task-domain}} tasks using {{project-name}}'s architecture, Owners, authoritative docs, and verification commands. Use when implementing or reviewing changes in {{project-scope}} to map generic engineering workflows onto this repository; stores no project-agnostic global rules.
+---
+
+# {{project-name}} Project Adapter
+
+This Skill provides project navigation and deltas only. When the runtime provides generic Skills or global rules, follow their full gates; otherwise use the repository's `AGENTS.md` minimum operating gate to close the requirements, Owner, verification, and delivery loop.
+
+## Mandatory Entrypoints
+
+1. If the repository has a root or subdirectory `AGENTS.md`, read it completely; if absent, record the governance gap in the project map rather than assuming constraints.
+2. Read the relevant Owners in [references/project-map.md](references/project-map.md) for the task dimension.
+3. Inspect the actual source code, reference implementations, and tests—never guess repository structure from templates.
+
+If a canonical owner is missing or sources conflict, record the facts in the project map and pause generation that depends on the disputed claim; never fabricate rules from templates.
+
+## Project-Specific Routing
+
+- {{routing-rule-1}}
+- {{routing-rule-2}}
+- {{routing-rule-3}}
+
+## Non-Negotiable Project Boundaries
+
+- {{project-boundary-1}}
+- {{project-boundary-2}}
+- {{project-boundary-3}}
+
+## Verification Entrypoints
+
+Run the minimal relevant checks from `references/project-map.md` first, then run the full project-required verification. Report only observed results; list unverified scope if blocked by the environment.
+
+Whenever behavior, contracts, pages, architecture, or public components change, update the repository's existing canonical documents rather than creating duplicate docs.

@@ -1,0 +1,54 @@
+# {{project-name}} Project Map
+
+## Authoritative Sources
+
+| Topic | Owner | When to Read / Update |
+| --- | --- | --- |
+| Engineering & delivery rules | {{rules-owner}} | {{rules-usage}} |
+| Product behavior | {{product-owner}} | {{product-usage}} |
+| Architecture | {{architecture-owner}} | {{architecture-usage}} |
+| API contracts | {{api-contract-owner}} | {{api-contract-usage}} |
+| Design system | {{design-owner}} | {{design-usage}} |
+
+## Architecture and Owners
+
+| Responsibility | Owner | Boundary / Reuse Rules |
+| --- | --- | --- |
+| Entrypoints & orchestration | {{entry-owner}} | {{entry-boundary}} |
+| Business logic | {{business-owner}} | {{business-boundary}} |
+| API / external services | {{integration-owner}} | {{integration-boundary}} |
+| Persistence / state | {{state-owner}} | {{state-boundary}} |
+| UI / presentation | {{ui-owner}} | {{ui-boundary}} |
+| Tests | {{test-owner}} | {{test-boundary}} |
+
+Delete rows that do not apply to the target project; never keep empty Owners.
+
+## Generated and Protected Areas
+
+- {{protected-area-1}}
+- {{protected-area-2}}
+
+## Verification Commands
+
+| Verification Layer | Purpose | Command | Preconditions / Owner |
+| --- | --- | --- | --- |
+| Local focused | Minimal behavioral / regression tests | `{{focused-test-command}}` | {{focused-test-condition}} |
+| Local focused | Scoped lint / typecheck | `{{scoped-static-command}}` | {{scoped-static-condition}} |
+| Suite / integration | Module, package/workspace, or full-repo tests | `{{integration-test-command}}` | {{integration-test-condition}} |
+| CI / release | Coverage, audit, E2E, full checks, build, or deploy | `{{ci-release-command-or-config}}` | {{ci-release-owner-and-condition}} |
+| Manual / runtime | Local preview | `{{preview-command}}` | {{preview-condition}} |
+
+Delete commands that do not exist; never invent substitute commands. Do not copy full CI-owned gates as default per-edit local steps, and never treat focused local passes as a substitute for CI/release status.
+
+## Project-Specific Risks
+
+- {{project-risk-1}}
+- {{project-risk-2}}
+
+## Known Exceptions and Gaps
+
+- {{verified-owner-exception}}
+- {{cross-repository-contract}}
+- {{missing-canonical-or-verification-gap}}
+
+Retain verified exceptions and gaps only. If the project lacks tests, CI, deployment docs, or a canonical owner, explicitly write "not found" rather than inventing commands, directories, or rules.

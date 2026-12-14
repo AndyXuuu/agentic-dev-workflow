@@ -1,4 +1,0 @@
-interface:
-  display_name: "AX Backend"
-  short_description: "Backend contract, consistency, security, and verification workflow"
-  default_prompt: "Use $ax-backend to plan, implement, and verify this non-Fast-Path backend change."

@@ -1,0 +1,11 @@
+{
+  "name": "ax-seg",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Software Engineering Graph (SEG): SDD + code graph, SQLite-backed, for coding agents",
+  "dependencies": {
+    "tree-sitter-wasms": "^0.1.13",
+    "web-tree-sitter": "^0.25.10"
+  }
+}

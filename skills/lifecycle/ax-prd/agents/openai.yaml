@@ -1,4 +1,0 @@
-interface:
-  display_name: "AX PRD"
-  short_description: "Turn unclear ideas into scope, flows, acceptance, risks, and decisions"
-  default_prompt: "Use $ax-prd to turn this idea into verifiable requirements and acceptance criteria."

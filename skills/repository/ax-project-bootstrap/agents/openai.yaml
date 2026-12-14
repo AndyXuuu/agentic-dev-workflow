@@ -1,4 +1,0 @@
-interface:
-  display_name: "AX Project Bootstrap"
-  short_description: "Reuse a verified scaffold to establish an independent project baseline"
-  default_prompt: "Use $ax-project-bootstrap to select and fully copy a compatible scaffold for this new project, then plan project adaptation."

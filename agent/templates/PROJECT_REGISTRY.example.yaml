@@ -1,0 +1,23 @@
+# Project registry template: copy to ~/.dsh/project-registry.yaml and add or remove entries per project.
+#
+# Fields (only this flat subset is supported: top-level key: value, and `- key: value` entries under projects):
+#   id     Lowercase letters, digits, and hyphens; globally unique
+#   path   Absolute path to the project root; must be a Git repository root
+#   owner  Accountable owner name for AI collaboration (aligned with owner in the project's domains table)
+#
+# Register only these three fields. Do not add fields without active consumers (e.g., verify / contract / sync_rules);
+# add a field only when an actual consumer (such as a sync or per-project verify command) ships alongside it.
+# Structural conformance is a derived fact detected by check-projects.mjs (standard / legacy / unknown);
+# never record it in this registry or hand-copy it into docs.
+#
+# Validator: ~/.dsh/bin/check-projects.mjs (agent/bin/check-projects.mjs in brain)
+version: 1
+
+projects:
+  - id: example
+    path: /Users/you/code/example
+    owner: example
+
+# Note: projects containing sdd/ require independent (non-author) verification after spec or requirement changes.
+# validate-sdd is not a mandatory gate on every run; invoke manually when needed (e.g., migrations or spot checks):
+#   node ~/.dsh/bin/validate-sdd.mjs --all sdd

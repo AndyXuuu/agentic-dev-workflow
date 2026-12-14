@@ -1,0 +1,6 @@
+#!/bin/sh
+# ax-radar — 每日开发新闻/知识/需求雷达 CLI 包装（实现在 agent/tools/daily-radar/radar.mjs）
+set -eu
+self=$(readlink "$0" 2>/dev/null || echo "$0")
+dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
+exec node "$dir/../tools/daily-radar/radar.mjs" "$@"

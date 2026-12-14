@@ -1,0 +1,6 @@
+#!/bin/sh
+# ax-seg — Software Engineering Graph CLI 包装（实现在 agent/tools/seg/seg.mjs）
+set -eu
+self=$(readlink "$0" 2>/dev/null || echo "$0")
+dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
+exec node "$dir/../tools/seg/seg.mjs" "$@"

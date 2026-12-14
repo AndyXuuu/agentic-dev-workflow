@@ -1,0 +1,12 @@
+## Cross-End / Cross-Repo Contract Chain
+
+| Layer | Owner | Generation / Sync Mechanism | Editable by Hand? |
+| --- | --- | --- | --- |
+| Source contract | {{contract-source-owner}} | {{contract-source-change-flow}} | Yes, per project gates |
+| Provider projection | {{provider-contract-projection}} | `{{provider-generation-command}}` | No |
+| Consumer copy | {{consumer-contract-copy}} | `{{consumer-sync-command}}` | No |
+| Consumer client/types | {{consumer-generated-client}} | `{{consumer-generation-command}}` | No |
+
+Compatibility Owner: {{contract-compatibility-owner}}
+
+Delete rows for layers that do not exist; never label a generated projection or consumer copy as the source contract.

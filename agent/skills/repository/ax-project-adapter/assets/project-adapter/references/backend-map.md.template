@@ -1,0 +1,14 @@
+## Backend Owners
+
+| Responsibility | Owner | Boundary / Reuse Rules |
+| --- | --- | --- |
+| HTTP/RPC/event entrypoints | {{backend-entry-owner}} | {{backend-entry-boundary}} |
+| Domain/application services | {{backend-domain-owner}} | {{backend-domain-boundary}} |
+| Repositories/models/migrations | {{backend-data-owner}} | {{backend-data-boundary}} |
+| Queues/caches/workers | {{backend-async-owner}} | {{backend-async-boundary}} |
+| Auth/permissions/billing/errors | {{backend-policy-owner}} | {{backend-policy-boundary}} |
+| External clients/adapters | {{backend-integration-owner}} | {{backend-integration-boundary}} |
+| Logging/metrics/tracing | {{backend-observability-owner}} | {{backend-observability-boundary}} |
+| Backend tests | {{backend-test-owner}} | {{backend-test-boundary}} |
+
+Delete responsibilities that do not exist; never keep empty Owners.

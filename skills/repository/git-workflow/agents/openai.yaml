@@ -1,4 +1,0 @@
-interface:
-  display_name: "Git Workflow"
-  short_description: "Safely commit local Git changes and synchronize remotes"
-  default_prompt: "Use $git-workflow to inspect changes, create an accurate local commit, and synchronize the remote safely."

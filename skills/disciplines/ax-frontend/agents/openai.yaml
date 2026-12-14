@@ -1,4 +1,0 @@
-interface:
-  display_name: "AX Frontend"
-  short_description: "Frontend implementation, design-system governance, and verification"
-  default_prompt: "Use $ax-frontend to plan, implement, and verify this frontend change or design-system review."

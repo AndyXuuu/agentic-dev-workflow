@@ -1,4 +1,0 @@
-interface:
-  display_name: "AX Development"
-  short_description: "Implement and verify non-trivial changes from accepted requirements and design"
-  default_prompt: "Use $ax-dev to implement and verify this non-Fast-Path change from accepted requirements and design."

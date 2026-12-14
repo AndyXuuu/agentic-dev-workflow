@@ -1,0 +1,298 @@
+{
+  "version": 2,
+  "lookbackHours": 48,
+  "dedupRetentionDays": 30,
+  "maxCandidates": 135,
+  "sources": [
+    {
+      "id": "hn-top",
+      "type": "hn_algolia",
+      "label": "Hacker News Top",
+      "bucket": "engineering",
+      "tags": "story",
+      "minPoints": 45,
+      "lookbackHours": 36,
+      "limit": 30
+    },
+    {
+      "id": "hn-show",
+      "type": "hn_algolia",
+      "label": "Show HN",
+      "bucket": "indie-demand",
+      "tags": "show_hn",
+      "minPoints": 12,
+      "lookbackHours": 48,
+      "limit": 25
+    },
+    {
+      "id": "hn-ask",
+      "type": "hn_algolia",
+      "label": "Ask HN",
+      "bucket": "indie-demand",
+      "tags": "ask_hn",
+      "minPoints": 10,
+      "lookbackHours": 48,
+      "limit": 25
+    },
+    {
+      "id": "github-ai-apps",
+      "type": "github_search",
+      "label": "GitHub 热门 AI 应用/工具",
+      "bucket": "ai-coding",
+      "query": "(app OR dashboard OR assistant OR agent OR mcp) stars:>40",
+      "createdWithinDays": 14,
+      "limit": 15
+    },
+    {
+      "id": "github-devtools",
+      "type": "github_search",
+      "label": "GitHub 热门开源应用/自托管",
+      "bucket": "engineering",
+      "query": "(self-hosted OR saas OR cli OR workflow OR chrome-extension) stars:>40",
+      "createdWithinDays": 14,
+      "limit": 15
+    },
+    {
+      "id": "producthunt",
+      "type": "rss",
+      "label": "Product Hunt 每日新品",
+      "bucket": "app-rankings",
+      "url": "https://www.producthunt.com/feed",
+      "limit": 20
+    },
+    {
+      "id": "trustmrr-growth",
+      "type": "trustmrr",
+      "label": "TrustMRR 增速黑马榜 (Web/SaaS/App)",
+      "bucket": "app-rankings",
+      "url": "https://trustmrr.com/",
+      "sortBy": "growth",
+      "minMrr": 5000,
+      "minGrowthPct": 10,
+      "skipHistoryDedup": true,
+      "limit": 14
+    },
+    {
+      "id": "trustmrr-top",
+      "type": "trustmrr",
+      "label": "TrustMRR 月收入头部榜 (Web/SaaS/App)",
+      "bucket": "app-rankings",
+      "url": "https://trustmrr.com/",
+      "sortBy": "mrr",
+      "minMrr": 20000,
+      "skipHistoryDedup": true,
+      "limit": 12
+    },
+    {
+      "id": "ios-us-grossing-prod",
+      "type": "app_store",
+      "label": "iOS 美区畅销榜 - 效率",
+      "bucket": "app-rankings",
+      "url": "https://itunes.apple.com/us/rss/topgrossingapplications/limit=25/genre=6007/json",
+      "skipTop": 0,
+      "skipHistoryDedup": true,
+      "limit": 15
+    },
+    {
+      "id": "ios-us-grossing-util",
+      "type": "app_store",
+      "label": "iOS 美区畅销榜 - 工具",
+      "bucket": "app-rankings",
+      "url": "https://itunes.apple.com/us/rss/topgrossingapplications/limit=25/genre=6002/json",
+      "skipTop": 0,
+      "skipHistoryDedup": true,
+      "limit": 15
+    },
+    {
+      "id": "ios-us-grossing-photo",
+      "type": "app_store",
+      "label": "iOS 美区畅销榜 - 摄影与录像",
+      "bucket": "app-rankings",
+      "url": "https://itunes.apple.com/us/rss/topgrossingapplications/limit=25/genre=6008/json",
+      "skipTop": 0,
+      "skipHistoryDedup": true,
+      "limit": 12
+    },
+    {
+      "id": "ios-us-grossing-health",
+      "type": "app_store",
+      "label": "iOS 美区畅销榜 - 健康健美",
+      "bucket": "app-rankings",
+      "url": "https://itunes.apple.com/us/rss/topgrossingapplications/limit=25/genre=6013/json",
+      "skipTop": 0,
+      "skipHistoryDedup": true,
+      "limit": 12
+    },
+    {
+      "id": "ios-us-top-free",
+      "type": "app_store",
+      "label": "iOS 美区免费热榜",
+      "bucket": "app-rankings",
+      "url": "https://rss.applemarketingtools.com/api/v2/us/apps/top-free/25/apps.json",
+      "skipTop": 0,
+      "skipHistoryDedup": true,
+      "limit": 15
+    },
+    {
+      "id": "ios-cn-grossing-prod",
+      "type": "app_store",
+      "label": "iOS 国区畅销榜 - 效率",
+      "bucket": "app-rankings",
+      "url": "https://itunes.apple.com/cn/rss/topgrossingapplications/limit=25/genre=6007/json",
+      "skipTop": 0,
+      "skipHistoryDedup": true,
+      "limit": 12
+    },
+    {
+      "id": "simonwillison",
+      "type": "rss",
+      "label": "Simon Willison (AI 应用实战)",
+      "bucket": "ai-coding",
+      "url": "https://simonwillison.net/atom/everything/",
+      "limit": 10
+    },
+    {
+      "id": "v2ex-hot",
+      "type": "v2ex",
+      "label": "V2EX 热门",
+      "bucket": "indie-demand",
+      "url": "https://www.v2ex.com/api/topics/hot.json",
+      "limit": 12
+    },
+    {
+      "id": "v2ex-create",
+      "type": "v2ex",
+      "label": "V2EX 分享创造",
+      "bucket": "indie-demand",
+      "url": "https://www.v2ex.com/api/topics/show.json?node_name=create",
+      "limit": 15
+    },
+    {
+      "id": "v2ex-ideas",
+      "type": "v2ex",
+      "label": "V2EX 奇思妙想",
+      "bucket": "indie-demand",
+      "url": "https://www.v2ex.com/api/topics/show.json?node_name=ideas",
+      "limit": 12
+    },
+    {
+      "id": "reddit-saas",
+      "type": "reddit_arctic",
+      "label": "Reddit r/SaaS",
+      "bucket": "indie-demand",
+      "subreddit": "SaaS",
+      "minScore": 5,
+      "minComments": 5,
+      "limit": 12
+    },
+    {
+      "id": "reddit-microsaas",
+      "type": "reddit_arctic",
+      "label": "Reddit r/microsaas",
+      "bucket": "indie-demand",
+      "subreddit": "microsaas",
+      "minScore": 3,
+      "minComments": 3,
+      "limit": 12
+    },
+    {
+      "id": "reddit-sideproject",
+      "type": "reddit_arctic",
+      "label": "Reddit r/SideProject",
+      "bucket": "indie-demand",
+      "subreddit": "SideProject",
+      "minScore": 3,
+      "minComments": 3,
+      "limit": 12
+    },
+    {
+      "id": "reddit-claudecode",
+      "type": "reddit_arctic",
+      "label": "Reddit r/ClaudeCode",
+      "bucket": "ai-coding",
+      "subreddit": "ClaudeCode",
+      "minScore": 10,
+      "minComments": 8,
+      "limit": 12
+    },
+    {
+      "id": "reddit-somebodymakethis",
+      "type": "reddit_arctic",
+      "label": "Reddit r/SomebodyMakeThis",
+      "bucket": "indie-demand",
+      "subreddit": "SomebodyMakeThis",
+      "minScore": 1,
+      "minComments": 1,
+      "settleHours": 2,
+      "limit": 10
+    },
+    {
+      "id": "reddit-forhire-hiring",
+      "type": "reddit_arctic",
+      "label": "Reddit r/forhire (Hiring)",
+      "bucket": "employer-tasks",
+      "subreddit": "forhire",
+      "includeTitleRegex": "\\[\\s*hiring\\s*\\]",
+      "minScore": 0,
+      "minComments": 0,
+      "settleHours": 1,
+      "lookbackHours": 72,
+      "limit": 10
+    },
+    {
+      "id": "freelancer-hot-fullstack",
+      "type": "freelancer",
+      "label": "Freelancer.com 热门全栈任务",
+      "bucket": "employer-tasks",
+      "sortField": "bid_count",
+      "jobIds": [3, 7, 9, 13, 31, 59, 116, 292, 305, 500, 613, 759, 1031, 1087],
+      "fetchLimit": 40,
+      "limit": 12
+    },
+    {
+      "id": "freelancer-fresh-backend-ai",
+      "type": "freelancer",
+      "label": "Freelancer.com 最新全栈/后端/AI",
+      "bucket": "employer-tasks",
+      "jobIds": [7, 9, 13, 31, 116, 292, 305, 500, 613, 759, 1087],
+      "query": "API OR backend OR automation OR AI OR SaaS OR scraper OR bot OR fullstack",
+      "fetchLimit": 35,
+      "limit": 10
+    },
+    {
+      "id": "github-algora-bounties",
+      "type": "github_issues",
+      "label": "GitHub Algora 现金赏金",
+      "bucket": "employer-tasks",
+      "query": "\"algora.io\" state:open is:issue",
+      "maxPerRepo": 2,
+      "limit": 12
+    },
+    {
+      "id": "github-cash-bounties",
+      "type": "github_issues",
+      "label": "GitHub Cash Bounties",
+      "bucket": "employer-tasks",
+      "query": "label:bounty (USD OR reward OR opire OR polar) state:open is:issue",
+      "maxPerRepo": 2,
+      "limit": 10
+    },
+    {
+      "id": "v2ex-outsourcing",
+      "type": "v2ex",
+      "label": "V2EX 外包发单",
+      "bucket": "employer-tasks",
+      "url": "https://www.v2ex.com/api/topics/show.json?node_name=outsourcing",
+      "excludeTitleRegex": "(个人接单|远程接单|承接|接外包|求外包|接私活|专业开发|工作室接单)",
+      "limit": 10
+    },
+    {
+      "id": "eleduck-dev",
+      "type": "eleduck",
+      "label": "电鸭社区 (开发/外包)",
+      "bucket": "employer-tasks",
+      "url": "https://svc.eleduck.com/api/v1/posts?category=5&page=1",
+      "limit": 12
+    }
+  ]
+}

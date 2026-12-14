@@ -1,0 +1,17 @@
+# Project-level domain routing table template. Copy to docs/domains.tsv in the target repo, then remove this comment and the examples.
+#
+# Columns (tab-delimited; do not use spaces):
+#   domain    Lowercase letters, digits, and hyphens; unique within the project
+#   owner     Single accountable owner for this domain (person, team, or service)
+#   path      Domain root directory relative to repo root; must already exist
+#   verify    Minimal verification command that proves this domain's behavior
+#   contract  Active spec for this domain relative to repo root; use - if none
+#
+# Constraints (enforced by agent/bin/check-domains.sh):
+#   - Each directory belongs to at most one domain; no two domains may share the same path
+#   - Paths must not nest inside one another (nesting signals an unclean boundary; if genuinely required, register explicitly inside the parent domain)
+#   - Shared files (root package.json, common interfaces, root configs) belong to no domain; changes require a cross-domain S2 contract
+#
+# Examples:
+# domains/order	order-team	domains/order	npm test --workspace order	docs/contracts/S1-order-create.md
+# domains/payment	payment-team	domains/payment	npm test --workspace payment	-

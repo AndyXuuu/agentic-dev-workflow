@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDD Graph — 需求 → 领域 → 逻辑流 → 接口</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> SDD Graph <span class="sub">需求 → 领域 → 逻辑流 → 接口</span></div>
+    <div class="controls">
+      <a class="ctrl-link" href="code.html">代码图</a>
+      <a class="ctrl-link" id="domainCode" href="code.html" hidden>该域代码</a>
+      <a class="ctrl-link" href="flow.html">流程图</a>
+      <a class="ctrl-link" href="system.html">系统 S2</a>
+      <a class="ctrl-link" href="flows.html">功能流</a>
+      <button id="backOverview">总览</button>
+      <select id="domainSelect"><option value="">选择领域…</option></select>
+      <input id="search" placeholder="搜索 REQ / 标题" autocomplete="off">
+    </div>
+  </header>
+  <div class="stats">
+    <span><b id="domainsCount">0</b> domains</span>
+    <span><b id="reqsCount">0</b> REQ</span>
+    <span><b id="nodesCount">0</b> nodes</span>
+    <span><b id="flowCount">0</b> flow</span>
+    <span id="stat"></span>
+  </div>
+  <main class="layout">
+    <section id="overview" class="overview"></section>
+    <section id="graphWrap" class="graph-wrap" hidden><svg id="graph" role="img" aria-label="SDD 图"></svg></section>
+    <aside id="panel" class="panel" aria-live="polite"></aside>
+  </main>
+  <div id="flowOverlay" class="flow-overlay" hidden><div class="flow-overlay-bar"><button id="flowClose">关闭流程图</button></div><iframe id="flowFrame" title="流程图"></iframe></div>
+  <footer>节点来自 sdd/ 派生索引；点节点看侧栏，右侧可预览文档。图不是事实源，结论回原文。</footer>
+  <script src="graph.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

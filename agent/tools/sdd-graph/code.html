@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Graph · Module 依赖</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body class="code-page">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Code Graph <span class="sub">Module → Module 依赖</span></div>
+    <div class="controls">
+      <select id="codeDomain"><option value="">全部 domain</option></select>
+      <a class="ctrl-link" href="index.html">SDD 图</a>
+      <a class="ctrl-link" href="system.html">系统 S2</a>
+      <a class="ctrl-link" href="flows.html">功能流</a>
+    </div>
+  </header>
+  <div class="stats"><span id="codeStat">选择 module</span></div>
+  <main class="code-layout">
+    <section class="code-canvas"><svg id="codeSvg" role="img" aria-label="代码 module 依赖图"></svg></section>
+    <aside id="codePanel" class="panel"></aside>
+  </main>
+  <script src="graph.js"></script>
+  <script src="codegraph.js"></script>
+  <script src="code-viewer.js"></script>
+</body>
+</html>

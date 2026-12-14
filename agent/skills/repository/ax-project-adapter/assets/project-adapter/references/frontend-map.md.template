@@ -1,0 +1,13 @@
+## Frontend Owners
+
+| Responsibility | Owner | Boundary / Reuse Rules |
+| --- | --- | --- |
+| Routing and page composition | {{frontend-route-owner}} | {{frontend-route-boundary}} |
+| Feature/UI primitives | {{frontend-component-owner}} | {{frontend-component-boundary}} |
+| Design system/tokens/themes | {{frontend-design-owner}} | {{frontend-design-boundary}} |
+| Server/global/local/URL state | {{frontend-state-owner}} | {{frontend-state-boundary}} |
+| API clients/adapters | {{frontend-api-owner}} | {{frontend-api-boundary}} |
+| Assets/fonts/i18n | {{frontend-asset-owner}} | {{frontend-asset-boundary}} |
+| Frontend tests | {{frontend-test-owner}} | {{frontend-test-boundary}} |
+
+Delete responsibilities that do not exist; never keep empty Owners.

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Admin Dashboard Adapter"
-  short_description: "Navigate scaffold routes, Session contracts, features, design system, and validation Owners"
-  default_prompt: "Use $admin-dashboard-adapter to handle this change under the project rules."

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>流程图 · SDD Graph</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body class="flowgraph-page">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> SDD Flow <span class="sub">步骤 → 数据 → S2</span></div>
+    <div class="controls">
+      <select id="fgDomain"></select>
+      <select id="fgFlow"></select>
+      <a class="ctrl-link" href="system.html">系统 S2</a>
+      <a class="ctrl-link" href="flows.html">列表</a>
+      <a class="ctrl-link" href="index.html">总览</a>
+    </div>
+  </header>
+  <div class="stats"><span id="fgStat">选择 flow</span></div>
+  <main class="fg-layout">
+    <section class="fg-canvas"><svg id="fgSvg" role="img" aria-label="功能流程图"></svg></section>
+    <aside id="fgPanel" class="panel"></aside>
+  </main>
+  <script src="graph.js"></script>
+  <script src="flowgraph.js"></script>
+</body>
+</html>

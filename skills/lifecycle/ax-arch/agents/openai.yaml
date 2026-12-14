@@ -1,4 +1,0 @@
-interface:
-  display_name: "AX Architecture"
-  short_description: "Design module boundaries, data flow, contracts, migrations, and rollback"
-  default_prompt: "Use $ax-arch to design an architecture for this change from verified current code."

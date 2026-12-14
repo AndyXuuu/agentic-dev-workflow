@@ -1,4 +1,0 @@
-interface:
-  display_name: "AX Pipeline"
-  short_description: "Coordinate requirements, domain routing, design, implementation, acceptance, and delivery"
-  default_prompt: "Use $ax-pipeline to select the smallest L0, S1, or S2 contract, implement it, verify its observable acceptance, and review delivery risk only where the boundary requires it."

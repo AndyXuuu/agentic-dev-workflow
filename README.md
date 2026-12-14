@@ -1,236 +1,120 @@
-# Agentic Development Workflow
+# agentic-dev-workflow
 
-中文手册：[使用手册.md](./docs/使用手册.md)
+> **Spec-Driven Development (SDD) Control Plane, Modular Agent Skills, Quality Gates & Engineering Tools for AI Coding Agents.**
 
-能力路线图：[ROADMAP.md](./docs/ROADMAP.md)
+Modern AI coding agents (Claude Code, Codex, Antigravity, Cursor) are extraordinary at generating code quickly — and notoriously prone to drifting specs, breaking contracts, leaking security boundaries, or writing self-passing unit tests in real production repositories.
 
-模型路由速查：[MODEL_ROUTING.md](./docs/MODEL_ROUTING.md)
+**`agentic-dev-workflow` (v2)** is a framework-agnostic engineering control plane distilled from shipping production Go/Python distributed backends, multi-service platforms, and full-stack applications with AI coding agents.
 
-TAPD MCP 安装指南：[TAPD-MCP安装指南.md](./docs/TAPD-MCP安装指南.md)
+---
 
-> This README is a non-normative overview. `AGENTS.md` owns global engineering gates; an explicitly
-> invoked Skill owns its task-specific workflow. Examples here must not override either source.
+## Architecture & Core Philosophy
 
-> A project-independent engineering governance and delivery framework for AI coding agents.
+```text
+User Request
+   │
+   ├── Small / localized / low-risk fix ──▶ Fast Path (1 fix + 1 reproducible check + 4-line report)
+   │
+   └── Behavior / Contract / Auth / Billing / Data / Cross-Owner
+          │
+          ▼
+     SDD v2 Pipeline (L0 REQ → L1 PRD → L2 SPEC → L3 DATA/CONTRACT/FLOW/ORACLE → L4 Code & Evidence)
+          │
+          ├── G0–G7 Machine-Checked Gates (validate-sdd.mjs, check-flow-tests.mjs)
+          ├── Black-Box FLOW Tests + Red Evidence First (no internal mocking / coverage padding)
+          └── Independent Review (A0–A2) + Software Engineering Graph (ax-seg)
+```
 
-This repository turns Codex from an isolated code generator into an accountable participant
-in a software delivery system. It operationalizes requirement discipline, explicit architecture
-ownership, risk-tiered change control, business acceptance, delivery review, and safe repository
-operations.
+1. **Fast Path vs. SDD Dual-Track**:
+   - **Fast Path** eliminates bureaucracy for localized bugfixes and low-risk edits.
+   - **SDD** enforces single-source behavior specs (`L2 SPEC`) for business rules, public contracts, permissions, billing, security boundaries, and schema migrations.
+2. **No Self-Approval**:
+   - AI agents author drafts and verifiable evidence; humans/owners grant `accepted`.
+3. **Black-Box FLOW Testing & Red Evidence First**:
+   - Every test maps to an accepted `FLOW` or `ACC` criterion at external system boundaries — with failing pre-implementation evidence before writing production code.
+4. **Progressive Context Disclosure**:
+   - Strict skill budgets and layered reading (`READ-R0` → `R3`) keep agents fast, focused, and free of context bloat.
 
-The framework is maintained as a personal global engineering environment, while every project
-remains independently understandable and executable. Global workflows provide reusable governance;
-project repositories retain authority over their technology stack, contracts, commands, business
-rules, and release constraints.
+---
 
-## Purpose
+## Repository Layout
 
-The framework is designed to make Agent-assisted development:
+```text
+agent/
+├── rules/
+│   └── AGENTS.md              # Global engineering constitution & dual-track gates
+├── docs/
+│   ├── CONTROL_SYSTEM.md      # Four-layer control plane model & invariants
+│   ├── SDD_METHOD.md          # SDD v2 lifecycle, L0–L4 artifacts & G0–G7 gates
+│   ├── REVIEW_SYSTEM.md       # A0–A2 review tiers & severity taxonomy (SEV-B/M/m/N)
+│   ├── REVIEW_CHECKLISTS.md   # Concrete engineering, security & release checklists
+│   └── coordination.md        # Multi-domain persistent queue & handoff protocol
+├── skills/                    # 18 modular Skills (YAML frontmatter + references)
+│   ├── catalog.tsv            # Canonical skill index
+│   ├── lifecycle/             # ax-prd, ax-sdd, ax-arch, ax-test, ax-dev, ax-review, ax-pipeline, ax-new
+│   ├── disciplines/           # ax-backend, ax-frontend, ax-structure-review
+│   └── repository/            # git-workflow, ax-domains, ax-coordination, ax-release, ax-project-adapter, ax-project-bootstrap, ax-seg
+├── templates/                 # 21 L0–L4 SDD, review, domain & playbook templates
+├── bin/                       # Zero-dependency CLI validators & helpers
+│   ├── validate-sdd.mjs       # SDD v2 artifact, traceability & G0–G7 gate validator
+│   ├── validate-skills.sh     # Skill catalog & YAML frontmatter structural validator
+│   ├── check-flow-tests.mjs   # FLOW-based black-box test verifier
+│   ├── check-domains.sh       # Multi-domain boundary checker
+│   ├── check-projects.mjs     # Registered project structural conformance checker
+│   ├── new-contract.sh        # Scaffold a new S1/S2 contract slice
+│   ├── queue.mjs              # Persistent cross-domain task handoff queue
+│   ├── release-preflight.sh   # Pre-release safety check
+│   ├── ax-seg                 # Software Engineering Graph (SEG) CLI wrapper
+│   └── ax-radar               # Daily developer & SaaS intelligence radar CLI wrapper
+└── tools/
+    ├── seg/                   # Software Engineering Graph (REQ → ACC → TEST → Code symbols)
+    ├── sdd-graph/             # Interactive HTML visualizer for SDD flows & code modules
+    └── daily-radar/           # Zero-dependency Node.js CLI fetching 30 public tech/SaaS/demand feeds
+```
 
-- **Governed** — classify risk before editing and apply proportionate delivery gates.
-- **Evidence-led** — separate user goals from technical premises, verify current state, and recommend
-  no change when it is better.
-- **Assumption-disciplined** — resolve material assumptions as verified facts, explicit user decisions,
-  or removed dependencies before they reach implementation, business acceptance, canonical docs, or archives.
-- **Terminology-stable** — register behavior-relevant concepts before functional requirements and map
-  translations or code identifiers without letting synonyms fork the object model.
-- **Security-bounded** — preserve mandatory baselines while preventing unrequested guarantee or complexity
-  escalation.
-- **Traceable** — connect requirements, design decisions, code, and business acceptance evidence.
-- **Locally understandable** — give each behavior a clear Owner, boundary, and verification path.
-- **Recoverable** — preserve user work, expose risk, and define rollback or recovery when needed.
-- **Project-independent** — reuse engineering methods without leaking product-specific rules into the global layer.
+---
+
+## Quick Start
+
+### 1. Validate the Skill Catalog
+```bash
+sh agent/bin/validate-skills.sh
+```
+
+### 2. Validate SDD Artifacts in a Target Repository
+```bash
+node agent/bin/validate-sdd.mjs --all /path/to/your-repo/sdd
+```
+
+### 3. Build a Software Engineering Graph (`ax-seg`)
+```bash
+cd agent/tools/seg && npm install
+agent/bin/ax-seg build /path/to/your-repo
+```
+
+### 4. Run the Zero-Dependency Daily Dev & Demand Radar (`ax-radar`)
+```bash
+# Fetch & deduplicate 30 public feeds (HN, GitHub, TrustMRR, Product Hunt, App Store, Reddit, Freelancer)
+agent/bin/ax-radar --fetch-only
+```
+
+### 5. Adopt in Your Own Repository
+1. Install or copy `agent/rules/AGENTS.md` as your global agent instruction baseline.
+2. Load the relevant modular skills from `agent/skills/` (such as `ax-sdd`, `ax-backend`, `ax-test`, `git-workflow`).
+3. Use `agent/skills/repository/ax-project-adapter/SKILL.md` to generate a minimal, stack-specific project `AGENTS.md` capturing only local differences (stack, owners, generated boundaries, and verification commands).
+
+---
+
+## Related
+
+- **[vibe-to-prod-checklist](https://github.com/AndyXuuu/vibe-to-prod-checklist)** — 12-Point Security & Production Readiness Checklist for AI-Built Apps (Lovable, Bolt.new, Claude, Cursor, Replit).
+
+---
+
+## Author
+
+Built by **Andy Xu** — 15+ year full-stack & backend architect (Go, Python, PostgreSQL, AI systems).
 
 ## License
 
-The original work in this repository is licensed under the Apache License, Version 2.0. See
-[`LICENSE`](./LICENSE) for the complete terms. Third-party dependencies and integrations retain
-their own licenses; review the relevant notices before redistribution.
-
-## Responsibilities
-
-Software delivery is separated into explicit responsibilities:
-
-- PRD / requirement analysis
-- Architecture and design
-- Development
-- Business acceptance and verification
-- Delivery review
-
-The global environment is project-independent. Lifecycle Skills own delivery stages, discipline
-Skills own reusable engineering practices, repository Skills own source-control and project-adoption
-workflows, and integration Skills own external tool access. Each target project's `AGENTS.md` plus
-thin adapter Skills own project-specific stacks, paths, commands, contracts, and business constraints.
-
-## Layout
-
-```text
-README.md
-docs/
-  使用手册.md
-  ROADMAP.md
-  MODEL_ROUTING.md
-  TAPD-MCP安装指南.md
-profiles/
-  arch.config.toml
-  dev.config.toml
-  review.config.toml
-skills/
-  catalog.tsv
-  lifecycle/
-    ax-pipeline/
-    ax-prd/
-    ax-arch/
-    ax-dev/
-    ax-review/
-  disciplines/
-    ax-frontend/
-    ax-backend/
-    ax-structure-review/
-    agent-workflow-measurement/
-  repository/
-    git-workflow/
-    ax-sdd/
-    ax-project-bootstrap/
-    ax-project-adapter/
-  integrations/
-    tapd-query/
-templates/
-  PRD.md
-  DESIGN.md
-  DELIVERY.md
-  SDD_SLICE.md
-  SDD_BOUNDARY.md
-scaffolds/
-  catalog.tsv
-  admin-dashboard/
-    AGENTS.md
-    README.md
-bin/
-  create-admin-dashboard.sh
-  install.sh
-  validate-scaffolds.sh
-  validate-skills.sh
-  install-tapd-mcp.sh
-  apply-global-agent.sh
-  uninstall.sh
-```
-
-## Standalone Scaffolds
-
-- Canonical registry: [`scaffolds/catalog.tsv`](./scaffolds/catalog.tsv). New-project Agents use
-  `$ax-project-bootstrap` to select only registered scaffolds.
-- [Admin Dashboard Scaffold](./scaffolds/admin-dashboard/README.md) — independently installable
-  React administration workspace.
-
-Create a verified copy at any non-existing target directory:
-
-```bash
-./bin/create-admin-dashboard.sh /path/to/new-admin-project
-```
-
-The generator refuses to overwrite an existing path, validates the copy in a temporary sibling
-directory, and only exposes the final target after validation succeeds.
-
-## Specification-Driven Development for DDD
-
-`$ax-sdd` is an opt-in Specification-Driven Development (SDD) control layer for building a
-Domain-Driven Design (DDD) model. DDD defines business behavior and architecture; SDD defines the
-smallest active contract that makes Agent work executable, owned, observable, and verifiable. SDD
-does not make Domains synonymous with bounded contexts and does not require a full document set for
-every task.
-
-Every non-trivial task selects exactly one tier before implementation:
-
-- **L0 / Local** — one Owner, implementation-only, no observable or public/persistent boundary change;
-- **S1 / Slice** — one Domain/Owner and one independently executable observable outcome, using a Slice Contract;
-- **S2 / Boundary** — cross-Owner/Domain or any material API, data, permission, security, migration, generated,
-  external-effect, concurrency/recovery, release, or model-boundary change, using a Boundary Contract.
-
-The selected contract is the only normative source for that change. It contains goal, scope, acceptance, verification,
-assumptions, and structured intervention. A draft Domain or incomplete PRD is context, not a gate; only a contract
-that depends on an unresolved decision is blocked. Read levels R0–R3 are selected by the contract's boundary, and
-actual files read are reported. Project documents, tests, and generated outputs are derived evidence.
-
-## Install
-
-Run:
-
-```bash
-$HOME/Documents/codex/agentic-dev-workflow/bin/install.sh
-```
-
-This creates symlinks for the Skills registered in `skills/catalog.tsv` and links the `arch`, `dev`,
-and `review` profiles. It also installs `~/.codex/AGENTS.agentic-dev-workflow.md` without overwriting
-`~/.codex/AGENTS.md`.
-
-Before changing symlinks, the installer runs `bin/validate-skills.sh` and the structural mode of
-`bin/validate-scaffolds.sh`. They verify catalog uniqueness and coverage, module paths, Skill
-frontmatter, UI metadata, and scaffold registry paths.
-
-To make these rules the active global rules, run:
-
-```bash
-$HOME/Documents/codex/agentic-dev-workflow/bin/apply-global-agent.sh
-```
-
-The script links `~/.codex/AGENTS.md` to this repository's `AGENTS.md`, backing up an existing
-non-empty file or different symlink first. To roll back, remove the symlink and restore the reported
-backup.
-
-`bin/uninstall.sh` removes only links installed by this repository and preserves unrelated global
-rules and `AGENTS.md.backup.*` files.
-
-## Usage
-
-From any project:
-
-```bash
-codex -p arch --cd /path/to/project
-codex -p dev --cd /path/to/project
-codex -p review --cd /path/to/project
-```
-
-For an end-to-end change, use one primary workflow:
-
-```text
-$ax-pipeline
-  -> routes $ax-frontend and/or $ax-backend in supporting mode
-  -> consumes the accepted business contract and its project-owned acceptance evidence
-  -> completes delivery review when the boundary requires it
-```
-
-When intentionally working stage by stage, select the active contract first, then use `$ax-prd` only for missing
-outcome information, `$ax-arch` only for named boundary decisions, `$ax-dev` for implementation, and `$ax-review`
-for delivery evidence. `$ax-structure-review` remains an optional, explicitly requested structure audit.
-
-For a project that explicitly adopts SDD for DDD development, use `$ax-sdd` to select and accept one L0, S1, or S2
-contract. The selected contract is the only normative source for the change; project documents, tests, and generated
-outputs are derived evidence. SDD does not provide a validator, generator, CLI, export command, or second lifecycle;
-use the project's existing validation entrypoint when the selected contract or project gate requires it.
-
-To generate or refresh a thin project-specific adapter Skill:
-
-```text
-$ax-project-adapter Inspect this repository and generate its project adapter skill.
-```
-
-The generated adapter contains only project navigation and project-specific constraints. Global
-engineering gates and reusable domain workflows stay in this repository's global rules and Skills.
-
-If `.local.env` contains `TAPD_ACCESS_TOKEN` or `TAPD_KEY`, the installer configures
-the MCP process to load that ignored project-local file dynamically without copying the
-token into Codex configuration. Otherwise, the token is entered without terminal echo
-and stored only in the Codex user MCP configuration. Then restart Codex / ChatGPT and use:
-
-For project-independent local commits and remote synchronization, use `$git-workflow`.
-For read-only TAPD story and bug queries, install the MCP server with
-`bin/install-tapd-mcp.sh` and use `$tapd-query`.
-
-## Operating Rule
-
-Apply the evidence and engineering-judgment gate in `AGENTS.md` before accepting a technical
-premise or proposed solution. Use Fast Path for explicit, localized, low-risk changes. Use PRD and
-design gates only when the change does not meet every Fast Path condition, and route only confirmed
-risk boundaries. Business acceptance remains owned by the project's canonical contract or adopted
-SDD; this repository does not provide a separate code-test planning Skill.
+[MIT](LICENSE)
