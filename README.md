@@ -1,107 +1,137 @@
-# agentic-dev-workflow
+# Agentic Development Workflow (v2)
 
-> **Spec-Driven Development (SDD) Control Plane, Modular Agent Skills, Quality Gates & Engineering Tools for AI Coding Agents.**
+> This README is a non-normative overview. [`agent/rules/AGENTS.md`](agent/rules/AGENTS.md) owns global engineering gates; an explicitly invoked Skill owns its task-specific workflow. Examples here never override either source.
 
-Modern AI coding agents (Claude Code, Codex, Antigravity, Cursor) are extraordinary at generating code quickly — and notoriously prone to drifting specs, breaking contracts, leaking security boundaries, or writing self-passing unit tests in real production repositories.
+**A framework-agnostic Spec-Driven Development (SDD) control plane, modular Skill library, machine-checked quality gates, and engineering toolset for AI coding agents.**
 
-**`agentic-dev-workflow` (v2)** is a framework-agnostic engineering control plane distilled from shipping production Go/Python distributed backends, multi-service platforms, and full-stack applications with AI coding agents.
+Modern AI coding agents (Claude Code, Codex, Antigravity, Cursor) generate code rapidly—and just as rapidly drift from specs, break contracts, bypass security boundaries, or write self-passing internal unit tests. **`agentic-dev-workflow`** turns AI coding agents into accountable participants in a governed software delivery system, distilled from shipping production Go/Python backends, multi-service platforms, and full-stack applications.
 
 ---
 
-## Architecture & Core Philosophy
+## Core Design Principles
+
+- **Governed (Dual-Track)** — Route small, localized, low-risk fixes through **Fast Path** (1 fix + 1 reproducible check + 4-line report); enforce **SDD v2** for business rules, public contracts, auth/billing/security boundaries, cross-owner work, and schema migrations.
+- **Evidence-Led** — Every claim, review, and test requires reproducible command output or logs. No silent suppression, no weakened assertions, and no self-approval (`accepted` is always granted by a human/owner).
+- **Black-Box FLOW Testing & Red Evidence First** — Tests derive from accepted `FLOW` / `ACC` criteria at external system boundaries (no `internal/` mocking or coverage padding), with failing pre-implementation evidence before writing production code.
+- **Single Canonical Source** — Behavior lives in `L2 SPEC`; counts, coverage, and verdicts are derived by validators (`validate-sdd.mjs`, `check-flow-tests.mjs`), never duplicated by hand.
+- **Progressive Context Disclosure** — Strict Skill budgets and layered reads (`READ-R0` → `R3`) prevent agents from drowning in stale docs or burning context windows.
+- **Project-Independent** — Global rules and Skills carry reusable engineering discipline; each target repository keeps full authority over its own stack, owners, commands, and generated boundaries via a thin project adapter.
+
+---
+
+## Workflow Architecture
 
 ```text
 User Request
    │
-   ├── Small / localized / low-risk fix ──▶ Fast Path (1 fix + 1 reproducible check + 4-line report)
+   ├── Localized, low-risk fix ──▶ Fast Path (1 fix + 1 reproducible check + 4-line report)
    │
    └── Behavior / Contract / Auth / Billing / Data / Cross-Owner
           │
           ▼
-     SDD v2 Pipeline (L0 REQ → L1 PRD → L2 SPEC → L3 DATA/CONTRACT/FLOW/ORACLE → L4 Code & Evidence)
+     SDD v2 Pipeline
+       L0 REQ → L1 PRD (optional) → L2 SPEC (S1 Slice / S2 Boundary)
+       → L3 DATA / CONTRACT / FLOW / ORACLE → L4 Implementation & Evidence
           │
-          ├── G0–G7 Machine-Checked Gates (validate-sdd.mjs, check-flow-tests.mjs)
-          ├── Black-Box FLOW Tests + Red Evidence First (no internal mocking / coverage padding)
-          └── Independent Review (A0–A2) + Software Engineering Graph (ax-seg)
+          ├── Machine-Checked Gates (G0–G7): validate-sdd.mjs, check-flow-tests.mjs
+          ├── Multi-Domain Handoff: queue.mjs, check-domains.sh
+          └── Independent Review (A0–A2) & Traceability Graph: ax-seg, sdd-graph
 ```
-
-1. **Fast Path vs. SDD Dual-Track**:
-   - **Fast Path** eliminates bureaucracy for localized bugfixes and low-risk edits.
-   - **SDD** enforces single-source behavior specs (`L2 SPEC`) for business rules, public contracts, permissions, billing, security boundaries, and schema migrations.
-2. **No Self-Approval**:
-   - AI agents author drafts and verifiable evidence; humans/owners grant `accepted`.
-3. **Black-Box FLOW Testing & Red Evidence First**:
-   - Every test maps to an accepted `FLOW` or `ACC` criterion at external system boundaries — with failing pre-implementation evidence before writing production code.
-4. **Progressive Context Disclosure**:
-   - Strict skill budgets and layered reading (`READ-R0` → `R3`) keep agents fast, focused, and free of context bloat.
 
 ---
 
 ## Repository Layout
 
+All assets are organized under `agent/` so the kit stays tool-agnostic and self-contained:
+
 ```text
 agent/
 ├── rules/
-│   └── AGENTS.md              # Global engineering constitution & dual-track gates
-├── docs/
-│   ├── CONTROL_SYSTEM.md      # Four-layer control plane model & invariants
-│   ├── SDD_METHOD.md          # SDD v2 lifecycle, L0–L4 artifacts & G0–G7 gates
-│   ├── REVIEW_SYSTEM.md       # A0–A2 review tiers & severity taxonomy (SEV-B/M/m/N)
-│   ├── REVIEW_CHECKLISTS.md   # Concrete engineering, security & release checklists
-│   └── coordination.md        # Multi-domain persistent queue & handoff protocol
-├── skills/                    # 17 modular Skills (YAML frontmatter + references)
-│   ├── catalog.tsv            # Canonical skill index
-│   ├── lifecycle/             # ax-prd, ax-sdd, ax-arch, ax-test, ax-dev, ax-review, ax-pipeline, ax-new
-│   ├── disciplines/           # ax-backend, ax-frontend, ax-structure-review
-│   └── repository/            # git-workflow, ax-domains, ax-coordination, ax-release, ax-project-adapter, ax-seg
-├── templates/                 # 21 L0–L4 SDD, review, domain & playbook templates
-├── bin/                       # Zero-dependency CLI validators & helpers
-│   ├── validate-sdd.mjs       # SDD v2 artifact, traceability & G0–G7 gate validator
-│   ├── validate-skills.sh     # Skill catalog & YAML frontmatter structural validator
-│   ├── check-flow-tests.mjs   # FLOW-based black-box test verifier
-│   ├── check-domains.sh       # Multi-domain boundary checker
-│   ├── check-projects.mjs     # Registered project structural conformance checker
-│   ├── new-contract.sh        # Scaffold a new S1/S2 contract slice
-│   ├── queue.mjs              # Persistent cross-domain task handoff queue
-│   ├── release-preflight.sh   # Pre-release safety check
-│   ├── ax-seg                 # Software Engineering Graph (SEG) CLI wrapper
-│   └── ax-radar               # Daily developer & SaaS intelligence radar CLI wrapper
-└── tools/
-    ├── seg/                   # Software Engineering Graph (REQ → ACC → TEST → Code symbols)
-    ├── sdd-graph/             # Interactive HTML visualizer for SDD flows & code modules
-    └── daily-radar/           # Zero-dependency Node.js CLI fetching 30 public tech/SaaS/demand feeds
+│   └── AGENTS.md                 # Global engineering constitution & per-turn hard constraints
+├── docs/                         # 5 canonical control-plane & methodology documents
+│   ├── CONTROL_SYSTEM.md         # Four-layer control plane model, levers & invariants
+│   ├── SDD_METHOD.md             # SDD v2 lifecycle, L0–L4 artifacts & G0–G7 gates
+│   ├── REVIEW_SYSTEM.md          # A0–A2 review tiers & severity taxonomy (SEV-B/M/m/N)
+│   ├── REVIEW_CHECKLISTS.md      # Concrete backend, frontend, security & release checklists
+│   └── coordination.md           # Cross-domain persistent queue & handoff protocol
+├── skills/                       # 17 modular Skills (YAML frontmatter + references)
+│   ├── catalog.tsv               # Canonical skill registry (verified by validate-skills.sh)
+│   ├── lifecycle/                # ax-prd, ax-arch, ax-test, ax-dev, ax-review, ax-pipeline, ax-new
+│   ├── disciplines/              # ax-backend, ax-frontend, ax-structure-review
+│   └── repository/               # ax-sdd, git-workflow, ax-domains, ax-coordination, ax-release, ax-project-adapter, ax-seg
+├── templates/                    # 21 L0–L4 SDD, review, domain & playbook templates
+│   ├── README.md                 # Template index & usage matrix
+│   ├── REQ.md, PRD.md, SDD_SLICE.md, SDD_BOUNDARY.md, SPEC_DOMAIN.md, SDD_MIGRATION.md
+│   ├── DESIGN.md, DATA_MODEL.md, LOGIC_FLOW.md, ORACLE.md, TEST_PLAN.md, FLOW_COVERAGE.md, DELIVERY.md
+│   └── AI_DEV_PLAYBOOK.md, DOMAIN_AGENTS.md, DOMAINS.tsv, OPEN_ISSUES.md, REVIEW_RECORD.md, RULE_FEEDBACK.md, PROJECT_REGISTRY.example.yaml
+├── bin/                          # 10 zero-dependency CLI validators & helpers
+│   ├── validate-skills.sh        # Validates skills/catalog.tsv & SKILL.md YAML frontmatter
+│   ├── validate-sdd.mjs          # SDD v2 artifact, traceability & G0–G7 gate validator
+│   ├── check-flow-tests.mjs      # Enforces FLOW/ACC black-box test rules (includes --self-test)
+│   ├── new-contract.sh           # Scaffolds an S1 Slice or S2 Boundary contract from templates
+│   ├── queue.mjs                 # Persistent cross-domain work queue (int statuses 0..4)
+│   ├── check-domains.sh          # Verifies multi-domain ownership boundaries
+│   ├── check-projects.mjs        # Checks registered repos against SDD structural conformance
+│   ├── release-preflight.sh      # Pre-release verification helper
+│   ├── ax-seg                    # Wrapper for Software Engineering Graph (SEG)
+│   └── ax-radar                  # Wrapper for Daily Developer & Demand Radar
+└── tools/                        # 3 standalone engineering tools
+    ├── seg/                      # Software Engineering Graph (traces REQ → ACC → TEST → Code symbols)
+    ├── sdd-graph/                # Interactive HTML viewer for SDD flows & code modules
+    └── daily-radar/              # Zero-dependency Node.js CLI fetching 30 public tech/SaaS/demand feeds
 ```
 
 ---
 
-## Quick Start
+## Quick Start & Self-Verification
 
-### 1. Validate the Skill Catalog
+### 1. Run Built-In Control-Plane Checks
 ```bash
+# Verify skill registry and YAML frontmatter (17 skills)
 sh agent/bin/validate-skills.sh
+
+# Run built-in black-box FLOW test verifier self-test (7/7 cases)
+node agent/bin/check-flow-tests.mjs --self-test
 ```
 
-### 2. Validate SDD Artifacts in a Target Repository
+### 2. Scaffold & Validate an SDD Contract
 ```bash
+# Create an S1 Slice or S2 Boundary contract from templates
+sh agent/bin/new-contract.sh S1 user-login ./sdd/contracts
+
+# Validate contract structure or a full SDD directory
+node agent/bin/validate-sdd.mjs --contract ./sdd/contracts/S1-user-login.md
 node agent/bin/validate-sdd.mjs --all /path/to/your-repo/sdd
 ```
 
-### 3. Build a Software Engineering Graph (`ax-seg`)
+### 3. Use the Engineering Tools
 ```bash
-cd agent/tools/seg && npm install
+# Software Engineering Graph (requires one-time npm install for tree-sitter)
+cd agent/tools/seg && npm install && cd -
 agent/bin/ax-seg build /path/to/your-repo
-```
 
-### 4. Run the Zero-Dependency Daily Dev & Demand Radar (`ax-radar`)
-```bash
-# Fetch & deduplicate 30 public feeds (HN, GitHub, TrustMRR, Product Hunt, App Store, Reddit, Freelancer)
+# Interactive SDD & code-module graph visualizer
+node agent/tools/sdd-graph/serve.mjs --help
+
+# Zero-dependency daily developer, SaaS revenue & demand intelligence radar
 agent/bin/ax-radar --fetch-only
 ```
 
-### 5. Adopt in Your Own Repository
-1. Install or copy `agent/rules/AGENTS.md` as your global agent instruction baseline.
-2. Load the relevant modular skills from `agent/skills/` (such as `ax-sdd`, `ax-backend`, `ax-test`, `git-workflow`).
-3. Use `agent/skills/repository/ax-project-adapter/SKILL.md` to generate a minimal, stack-specific project `AGENTS.md` capturing only local differences (stack, owners, generated boundaries, and verification commands).
+### 4. Adopt in Your Own Coding Agent Environment
+1. Copy or symlink [`agent/rules/AGENTS.md`](agent/rules/AGENTS.md) as your global agent rules file (Claude Code, Codex, Antigravity, or Cursor).
+2. Copy or symlink the Skills you need from `agent/skills/` into your agent's global skills directory.
+3. In any target repository, invoke `ax-project-adapter` ([`agent/skills/repository/ax-project-adapter/SKILL.md`](agent/skills/repository/ax-project-adapter/SKILL.md)) to generate a lean project-specific `AGENTS.md` covering only local stack, owners, generated boundaries, and verification commands.
+
+---
+
+## What Changed in v2 (Migration from v1)
+
+If you used an earlier v1 checkout of this repository, note the following intentional changes:
+
+- **Host-Agnostic Layout (`agent/`)**: Replaced Codex-specific `profiles/`, `agents/openai.yaml` metadata, and `~/.codex/` install scripts (`bin/install.sh`, `apply-global-agent.sh`, `uninstall.sh`) with a clean, portable `agent/` layout usable across Claude Code, Codex, Antigravity, and Cursor.
+- **Full English Primary Language**: Translated all rules, methodology docs, 21 templates, and 17 modular Skills into English for universal adoption.
+- **Upgraded to SDD v2 + Machine Validators**: Added `validate-sdd.mjs`, `check-flow-tests.mjs`, `ax-test` (black-box FLOW testing), `ax-domains`, `ax-coordination`, `ax-release`, `ax-new`, `ax-seg`, `sdd-graph`, and `ax-radar`.
+- **Retired Legacy/Org-Specific Pieces**: Removed the deprecated `scaffolds/admin-dashboard` (`ax-project-bootstrap`), company-specific `integrations/tapd-query`, and `agent-workflow-measurement`.
 
 ---
 
@@ -111,10 +141,8 @@ agent/bin/ax-radar --fetch-only
 
 ---
 
-## Author
+## Author & License
 
-Built by **Andy Xu** — 15+ year full-stack & backend architect (Go, Python, PostgreSQL, AI systems).
+Maintained by **Andy Xu** — 15+ year full-stack & backend architect (Go, Python, PostgreSQL, AI systems).
 
-## License
-
-[MIT](LICENSE)
+Licensed under the **Apache License, Version 2.0**. See [`LICENSE`](LICENSE) for full terms. Third-party dependencies retain their own licenses.
