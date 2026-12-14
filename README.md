@@ -132,7 +132,7 @@ If you used an earlier v1 checkout of this repository, note the following intent
 - **Host-Agnostic Layout (`agent/`)**: Replaced Codex-specific `profiles/`, `agents/openai.yaml` metadata, and `~/.codex/` install scripts (`bin/install.sh`, `apply-global-agent.sh`, `uninstall.sh`) with a clean, portable `agent/` layout usable across Claude Code, Codex, Antigravity, and Cursor.
 - **Full English Primary Language**: Translated all rules, methodology docs, 21 templates, and 17 modular Skills into English for universal adoption.
 - **Upgraded to SDD v2 + Machine Validators**: Added `validate-sdd.mjs`, `check-flow-tests.mjs`, `ax-test` (black-box FLOW testing), `ax-domains`, `ax-coordination`, `ax-release`, `ax-new`, `ax-seg`, and `sdd-graph`.
-- **Retired Legacy/Org-Specific Pieces**: Removed the deprecated `scaffolds/admin-dashboard` (`ax-project-bootstrap`), company-specific `integrations/tapd-query`, and `agent-workflow-measurement`.
+- **Retired Legacy/Org-Specific Pieces**: Removed the deprecated `scaffolds/admin-dashboard` (`ax-project-bootstrap`), org-specific external tracker integrations, and `agent-workflow-measurement`.
 
 ---
 
