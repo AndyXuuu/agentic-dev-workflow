@@ -11,7 +11,6 @@ ax-backend	disciplines	disciplines/ax-backend
 ax-structure-review	disciplines	disciplines/ax-structure-review
 git-workflow	repository	repository/git-workflow
 ax-project-adapter	repository	repository/ax-project-adapter
-ax-project-bootstrap	repository	repository/ax-project-bootstrap
 ax-sdd	repository	repository/ax-sdd
 ax-domains	repository	repository/ax-domains
 ax-coordination	repository	repository/ax-coordination

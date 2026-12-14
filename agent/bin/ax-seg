@@ -1,6 +1,10 @@
 #!/bin/sh
-# ax-seg — Software Engineering Graph CLI 包装（实现在 agent/tools/seg/seg.mjs）
+# ax-seg — Software Engineering Graph CLI wrapper (agent/tools/seg/seg.mjs)
 set -eu
 self=$(readlink "$0" 2>/dev/null || echo "$0")
 dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
+if [ ! -d "$dir/../tools/seg/node_modules" ]; then
+  echo "ax-seg: dependencies not installed. Run: cd agent/tools/seg && npm install" >&2
+  exit 1
+fi
 exec node "$dir/../tools/seg/seg.mjs" "$@"

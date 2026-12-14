@@ -523,7 +523,7 @@ async function fetchRedditArctic(src) {
   const minScore = src.minScore ?? 3;
   const minComments = src.minComments ?? 3;
 
-  // Path 1: Official Reddit OAuth2 API when user provides credentials via ax-secrets
+  // Path 1: Official Reddit OAuth2 API when user provides credentials via environment variables
   const oauthToken = await getRedditOAuthToken().catch(() => null);
   if (oauthToken) {
     const url = `https://oauth.reddit.com/r/${sub}/top?t=day&limit=${Math.min(50, src.fetchLimit ?? 40)}&raw_json=1`;

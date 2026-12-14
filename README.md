@@ -49,11 +49,11 @@ agent/
 │   ├── REVIEW_SYSTEM.md       # A0–A2 review tiers & severity taxonomy (SEV-B/M/m/N)
 │   ├── REVIEW_CHECKLISTS.md   # Concrete engineering, security & release checklists
 │   └── coordination.md        # Multi-domain persistent queue & handoff protocol
-├── skills/                    # 18 modular Skills (YAML frontmatter + references)
+├── skills/                    # 17 modular Skills (YAML frontmatter + references)
 │   ├── catalog.tsv            # Canonical skill index
 │   ├── lifecycle/             # ax-prd, ax-sdd, ax-arch, ax-test, ax-dev, ax-review, ax-pipeline, ax-new
 │   ├── disciplines/           # ax-backend, ax-frontend, ax-structure-review
-│   └── repository/            # git-workflow, ax-domains, ax-coordination, ax-release, ax-project-adapter, ax-project-bootstrap, ax-seg
+│   └── repository/            # git-workflow, ax-domains, ax-coordination, ax-release, ax-project-adapter, ax-seg
 ├── templates/                 # 21 L0–L4 SDD, review, domain & playbook templates
 ├── bin/                       # Zero-dependency CLI validators & helpers
 │   ├── validate-sdd.mjs       # SDD v2 artifact, traceability & G0–G7 gate validator

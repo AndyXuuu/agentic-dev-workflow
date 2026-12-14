@@ -45,7 +45,7 @@ An explicit user request authorizes that specific action only, not adjacent crit
 | Commit / sync | `skill: git-workflow` |
 | Release / deploy / rollback | `skill: ax-release` |
 | Review / delivery | `agent/docs/REVIEW_SYSTEM.md` + `REVIEW_CHECKLISTS.md` |
-| Project onboarding / new project | `ax-project-adapter` / `ax-project-bootstrap` |
+| Project onboarding / adapter | `ax-project-adapter` |
 | Orchestration | `ax-pipeline` / `ax-domains` / `ax-coordination` |
 | Full Skill index | `agent/skills/catalog.tsv` |
 
