@@ -42,7 +42,7 @@ An explicit user request authorizes that specific action only, not adjacent crit
 | Writing/editing tests or acceptance proof | `skill: ax-test` (all tests are FLOW/ACC-based black-box tests) |
 | Structure / splitting / sizing | `skill: ax-structure-review` |
 | SDD fields / slices / gates | `skill: ax-sdd` + `agent/docs/SDD_METHOD.md`; validator `agent/bin/validate-sdd.mjs` |
-| Doc-comment coverage | Checklists in `skill: ax-backend` / `ax-structure-review` (also read `ax-dev` during SDD implementation) |
+| Comments & FLOW anchors | Checklists in `skill: ax-backend` / `ax-structure-review` (business rules live in FLOW; code documents only technical contracts and side effects; also read `ax-dev` during SDD implementation) |
 | Commit / sync | `skill: git-workflow` |
 | Release / deploy / rollback | `skill: ax-release` |
 | Review / delivery | `agent/docs/REVIEW_SYSTEM.md` + `REVIEW_CHECKLISTS.md` |
