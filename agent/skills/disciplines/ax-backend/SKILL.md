@@ -64,13 +64,11 @@ Non-trivial backend implementations must have an explicit domain model, not just
 
 ### 3.6 Method Documentation Contract
 
-- Every production method/function must have a doc comment stating its purpose, key inputs/outputs, failure semantics, and side effects; do not merely restate the function name.
-- Public APIs, domain methods, cross-module calls, and methods touching payments, permissions, data writes, or migrations must be documented; trivial getters/setters may use a single line, but must not be left empty.
-- Types, classes, and interfaces must state their responsibilities and key invariants; do not hand-write comments in generated or third-party code (generators own generated sources).
-- Keep comments synchronized with behavior; omit historical or migration narratives.
-- During review, provide coverage evidence via Code Graph `documented X/Y` or the project's equivalent check; missing comments are `SEV-M`, and undocumented public contract / security / billing / data Owner methods whose behavior cannot be explained are `SEV-B`.
-- Baselines/ratchets may only be recorded as accepted debt with an Owner, review date, and strictly monotonically decreasing target; never claim coverage compliance solely on "did not regress."
-- Track priority methods (public API, billing, authorization, data Owner) separately; until they reach 100%, report them only as a gap or accepted debt; moving modules or paths must not reset the baseline.
+- **Mandatory 100% documentation (contract & side-effect boundaries)**: Exported APIs, cross-package/cross-module methods, Port interfaces, core domain methods, types/classes/interfaces (responsibilities and key invariants), and—**whether exported or not**—any function carrying implicit contracts or side effects (lock ordering, transaction boundaries, idempotency-key semantics, auth/security/billing/data-write Owners, migrations, retry/fallback policies, external I/O, or non-obvious error codes) must have a doc comment stating purpose, key inputs/outputs, failure semantics, and side effects without merely restating the identifier.
+- **Exempt private pure helpers**: Single-file private pure helpers (type conversions, field mappers, simple parameter parsers, short predicates, obvious getters/setters) are not required to carry doc comments—**never write boilerplate comments that merely restate the function name to pad coverage**; comment them only when explaining non-obvious edge cases or the "Why."
+- Do not hand-write comments in generated or third-party code (generators own generated sources); keep comments synchronized with behavior and omit historical or migration narratives.
+- During review, enforce **100% coverage on contract and side-effect boundary methods** (Code Graph overall `documented X/Y` is informational only—never flag undocumented private pure helpers as `SEV-M` debt); missing boundary/high-risk comments are `SEV-M`, and undocumented public contract / security / billing / data-Owner methods whose behavior cannot be explained are `SEV-B`.
+- Baselines/ratchets track accepted debt strictly for contract and side-effect boundary methods, recording Owner, review date, and a downward-only target; moving modules or paths must not reset the baseline, and boundary methods below 100% may only be reported as a gap or accepted debt.
 
 ### 3.7 Audit Rules
 

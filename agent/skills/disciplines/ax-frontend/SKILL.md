@@ -52,12 +52,10 @@ Never duplicate existing formatters, validators, mappers, API wrappers, permissi
 
 ### 3.6 Method / Component Documentation Contract
 
-- Every production function, hook, and component method must have a doc comment or component comment stating its purpose, key props/parameters, state/side effects, and failure states; do not merely restate the name.
-- Components involving complex interactions, permissions/billing/data writes, or cross-stack contracts must be thoroughly documented; simple presentational components may use a single line.
-- Types and interfaces must state their responsibilities and key invariants; do not hand-write comments on generated code or third-party components.
-- During review, provide coverage evidence via Code Graph `documented X/Y` or the project's equivalent check; missing comments are `SEV-M`.
-- Baselines/ratchets may only be recorded as accepted debt with an Owner, review date, and strictly monotonically decreasing target; never claim coverage compliance solely on "did not regress."
-- Track priority methods/components separately; until they reach 100%, report them only as a gap or accepted debt.
+- **Mandatory 100% documentation (contract & side-effect boundaries)**: Exported components, custom hooks, store/cross-module methods, types/interfaces (responsibilities and key invariants), and—**whether exported or not**—any unit involving complex interactions, state side effects, permissions/billing/data writes, cross-stack contracts, or non-obvious failure states must carry a doc or component comment stating purpose, key props/parameters, state/side effects, and failure states without merely restating the name.
+- **Exempt private pure helpers**: Single-file private pure helpers (simple formatters, field mappers, pure presentational wrappers, short predicates) do not require doc comments—**never pad coverage with name-restating boilerplate**; comment them only for non-obvious edge cases or the "Why." Never hand-write comments on generated code or third-party components.
+- During review, enforce **100% coverage on exported and high-risk boundary units** (Code Graph overall `documented X/Y` is informational only—never flag private pure helpers as `SEV-M` debt); missing boundary comments are `SEV-M`.
+- Baselines/ratchets track accepted debt strictly for boundary and high-risk units with an Owner, review date, and downward-only target; until they reach 100%, report them only as a gap or accepted debt.
 
 ## 4. Design the Minimal Frontend Change
 
