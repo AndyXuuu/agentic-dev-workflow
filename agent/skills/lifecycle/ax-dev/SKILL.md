@@ -24,6 +24,8 @@ Code and generated artifacts (strictly within Owner paths and the active slice d
 ## Implementation Rules
 Follow existing conventions; search before adding; keep single responsibility; never duplicate existing validation, mapping, or authorization; keep business rules out of handlers, controllers, and UI; treat size thresholds as review triggers; never perform unapproved big-bang rewrites of legacy god files; stay strictly within `in_scope`.
 
+**FLOW anchors and Port interface boundaries**: Organize orchestration in the `application`/`usecase` layer around `FLOW`s and annotate key entrypoints/stages with `// Flow: FLOW-<DOMAIN>-NNN` (plus node numbers) so humans, AI agents, and `ax-seg` can locate code instantly. Define `interface`s (Ports) strictly at **real external I/O and replaceable infrastructure boundaries** (third-party payments, LLM/GPU providers, object storage, clocks)—**never fabricate single-implementation interfaces for pure internal FLOW steps** just to write white-box unit tests. To support fast in-process black-box tests, expose only a thin public wiring entrypoint (injecting config and external base URLs without leaking `internal/` types).
+
 Every production method/function must carry a doc comment (purpose, key inputs/returns, failures/side effects) without merely restating its name; types, classes, and interfaces must state responsibilities and invariants; trivial accessors may use one line; never hand-edit comments in generated code. Report doc coverage at delivery.
 
 If the project uses a doc baseline, treat it strictly as an accepted-debt ratchet—never as proof of "documented coverage." Always record Owner, review date, and strictly decreasing targets, tracking priority methods separately.

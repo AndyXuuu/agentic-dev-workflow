@@ -42,10 +42,12 @@
 
 ## 4. Migrations and Backfills
 
-- **Freeze migration versions only after deployment**: before a schema change is applied to any shared environment (staging/pre-prod/prod, or pulled and executed by another teammate), keep a single migration file and version number and amend it in place instead of creating new versions. The freeze signal is the migration execution record in a shared environment—not "committed to Git" or "run locally." Bumping versions on every dev iteration piles up redundant `add -> alter -> drop -> add` chains that slow releases and replay transient states in production.
-- Once executed in a shared environment, a migration is immutable (contents, filename, version number, and checksum must never change); fix issues only by appending a forward migration.
-- Before merging a PR/feature, squash multiple iterations of the same schema change into one migration and freeze its version at merge/release. When parallel branches modify the same table, land the baseline migration on main first and build incremental migrations on top; unshipped migrations remain editable, shipped ones are append-only.
-- Keep migrations forward-compatible and multi-step: add column (nullable or with default) -> backfill -> switchover -> cleanup; each step must be independently rollbackable or replayable.
+- **Two-stage migration governance (prevent dev-phase migration explosion)**:
+  1. **Pre-Launch (no live production data)**: Maintain **one single current-state baseline DDL** per project or module (e.g., `0001_baseline.sql` or `bootstrap.sql`). Before the first production deployment, apply every table/column/index change **in place to that baseline and never create `0002+` numbered migrations**; reset and rebuild local/dev/CI test databases from the latest baseline as needed.
+  2. **Post-Launch (live production data exists)**: The moment the baseline is applied to production, freeze it permanently. Thereafter, each upcoming feature maps to **at most one unfrozen incremental migration**, amended and squashed in place until it is **actually applied to production (or a declared non-resettable staging DB)**—never bump versions merely because a change was committed to Git or run on a resettable test DB.
+- **Production immutability**: Once a migration has executed in production (or a declared non-resettable staging DB), it is immutable (contents, filename, version number, and checksum must never change); fix issues only by appending a forward migration.
+- When parallel branches modify the same table on a live system, land the base version on main first and build incremental migrations on top; pre-production migrations remain editable, production migrations are append-only.
+- Keep production migrations forward-compatible and multi-step: add column (nullable or with default) → backfill → switchover → cleanup; each step must be independently rollbackable or replayable.
 - Use online DDL, shadow tables, or two-phase changes for large tables; state expected lock duration and execution window.
 - Backfills must be batched, interruptible, and resumable (cursor/watermark); forbid single-shot full-table updates.
 - Migrations document only current state, never historical narratives (Git holds history).
@@ -63,7 +65,7 @@
 - [ ] Transactions set explicit timeouts (lock/statement/idle) and lock release paths; failures roll back and crashes recover cleanly
 - [ ] Request-path queries are indexed; no `SELECT *`, no N+1, no large `OFFSET`, and no unbounded `IN`
 - [ ] Batch writes and backfills are chunked, interruptible, and replayable
-- [ ] Unshipped schema changes share a single migration version; shipped migrations are untouched (forward-only fixes)
+- [ ] Pre-launch projects edit the single baseline in place (no `0002+` migrations); post-launch unshipped changes share one incremental migration, and production migrations are untouched (forward-only fixes)
 - [ ] No global locks serialize hot paths; lock TTLs include jitter, failure backoff does not amplify retries, and hot rebuilds use per-key singleflight
 - [ ] Lock waits are bounded (waiter/queue caps), excess requests fail fast, and rejection rates are observable
 - [ ] Duplicate submissions, concurrent claims, and unique-key races have tests or verifiable evidence

@@ -1,6 +1,6 @@
 ---
 name: ax-sdd
-description: Spec-Driven Development (SDD v2) workflow that turns requirements into L0 REQ -> L1 domain breakdown -> L2 specs (S1 single-domain / S2 cross-domain boundary) -> L3 standard artifacts -> L4 code and evidence, requiring acceptance before implementation and closing with ORACLE criteria, TST cases, bidirectional traceability, and G0-G7 gates. Use for changes to business features, rules, I/O, external contracts, or cross-owner semantics; not for quick bug fixes or local tweaks (Fast Path), requirement intake (ax-prd), or L3 design (ax-arch).
+description: Spec-Driven Development (SDD v2) workflow that turns requirements into L0 REQ → L1 domain breakdown → L2 specs (S1 single-domain / S2 cross-domain boundary) → L3 standard artifacts → L4 code and evidence, requiring acceptance before implementation and closing with ORACLE criteria, TST cases, bidirectional traceability, and G0-G7 gates. Use when changing business features, rules, I/O, external contracts, or cross-owner semantics; not for quick bug fixes or local tweaks (Fast Path), requirement intake (ax-prd), or L3 design (ax-arch).
 ---
 
 # Spec-Driven Development (SDD v2 / v0.8)

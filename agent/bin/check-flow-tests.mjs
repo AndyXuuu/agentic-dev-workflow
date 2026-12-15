@@ -55,6 +55,12 @@ const INTERNAL_IMPORT_PATTERNS = [
   },
 ];
 
+const NEW_TEST_FUNC_PATTERNS = [
+  { ext: /\.go$/i, re: /^\s*func\s+Test[A-Za-z0-9_]*\s*\(/ },
+  { ext: /\.[cm]?[jt]sx?$/i, re: /^\s*(?:it|test)\s*\(/ },
+  { ext: /\.py$/i, re: /^\s*(?:async\s+)?def\s+test_[A-Za-z0-9_]*\s*\(/ },
+];
+
 const FLOW_TAG_RE = /\bFlow\s*[:：]\s*(.+)$/i;
 const PROTECTS_TAG_RE = /\bProtects\s*[:：]\s*(.+)$/i;
 const BUG_TAG_RE = /\bBug\s*[:：]\s*(.+)$/i;
@@ -69,8 +75,9 @@ const HELP_TEXT = `用法：
 
 说明：
   - --changed        仅检查相对 --base（默认 HEAD）新增或修改的测试文件（含未跟踪新测试文件）；
-                     对已存在的历史 internal/ 测试文件仅校验 import，不因历史路径报错；
-                     对新增的 internal/ 测试文件直接阻断。
+                     对新增的测试文件做整文件严格校验（禁 internal/ 路径与导入、必带归属声明）；
+                     对已存在的历史测试文件仅校验本次 diff 新增行（纯删行/清理旧桩放行，
+                     阻断新增 internal/ 导入以及在旧 internal 测试文件中偷加新测试用例）。
   - --files <f...>   直接检查指定测试文件（均按新增黑盒测试口径严格检查）。
   - --sdd <dir>      可选；若提供或仓库根存在 sdd/，校验文件中引用的 FLOW-* / ACC-* 存在于 sdd/。
   - --self-test      运行内置夹具自检（退出码 0 通过，1 失败）。
@@ -127,7 +134,34 @@ function stripCommentPrefix(line) {
     .trim();
 }
 
-function checkTestFile({ absPath, relPath, isNew, sddIds }) {
+function isCommentLine(raw) {
+  const trimmed = raw.trim();
+  return !trimmed || trimmed.startsWith('//') || trimmed.startsWith('#') || trimmed.startsWith('*');
+}
+
+function getAddedLinesFromDiff(repoRoot, baseRef, relPath) {
+  const diff = execFileSync('git', ['-C', repoRoot, 'diff', '-U0', baseRef, '--', relPath], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const added = [];
+  let currentLine = 0;
+  for (const line of diff.split(/\r?\n/)) {
+    const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
+    if (hunk) {
+      currentLine = Number(hunk[1]);
+      continue;
+    }
+    if (line.startsWith('+++') || line.startsWith('---')) continue;
+    if (line.startsWith('+')) {
+      added.push({ line: currentLine, text: line.slice(1) });
+      currentLine += 1;
+    }
+  }
+  return added;
+}
+
+function checkTestFile({ absPath, relPath, isNew, addedLines, sddIds }) {
   const errors = [];
   const normRel = normalizeSlashes(relPath);
 
@@ -146,16 +180,52 @@ function checkTestFile({ absPath, relPath, isNew, sddIds }) {
   }
 
   const lines = text.split(/\r?\n/);
-
-  // 1. 禁止 import internal/ 内部包
   const importRule = INTERNAL_IMPORT_PATTERNS.find((p) => p.ext.test(normRel));
+  const testFuncRule = NEW_TEST_FUNC_PATTERNS.find((p) => p.ext.test(normRel));
+
+  // 历史已存在文件的增量修改模式（--changed 且 isNew === false）
+  if (!isNew && Array.isArray(addedLines)) {
+    // 纯删行 / 清理失效桩：0 新增行直接放行
+    if (addedLines.length === 0) return errors;
+
+    // 1. 仅拦截本次新增的 internal/ 导入（不翻历史旧账）
+    if (importRule) {
+      for (const item of addedLines) {
+        if (isCommentLine(item.text)) continue;
+        if (importRule.re.test(item.text)) {
+          errors.push(
+            `${normRel}: 禁止测试导入 internal/ 内部实现包（第 ${item.line} 行）— 请通过外部边界契约测试`,
+          );
+        }
+      }
+    }
+
+    const fileHasExistingInternalImport = Boolean(
+      importRule && lines.some((raw) => !isCommentLine(raw) && importRule.re.test(raw)),
+    );
+    const isLegacyInternalFile = INTERNAL_PATH_RE.test(normRel) || fileHasExistingInternalImport;
+
+    // 2. 禁止往历史 internal/ 测试或含旧 internal/ 导入的文件中偷加新测试函数
+    if (isLegacyInternalFile) {
+      if (testFuncRule) {
+        for (const item of addedLines) {
+          if (isCommentLine(item.text)) continue;
+          if (testFuncRule.re.test(item.text)) {
+            errors.push(
+              `${normRel}: 禁止在历史 internal/ 内部测试文件中新增测试用例（第 ${item.line} 行）— 新测试请写入独立黑盒目录`,
+            );
+          }
+        }
+      }
+      return errors;
+    }
+  }
+
+  // 1. 禁止 import internal/ 内部包（新文件 / --files / 干净黑盒测试文件）
   if (importRule) {
     for (let i = 0; i < lines.length; i += 1) {
       const raw = lines[i];
-      const trimmed = raw.trim();
-      if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('#') || trimmed.startsWith('*')) {
-        continue;
-      }
+      if (isCommentLine(raw)) continue;
       if (importRule.re.test(raw)) {
         errors.push(
           `${normRel}: 禁止测试导入 internal/ 内部实现包（第 ${i + 1} 行）— 请通过外部边界契约测试`,
@@ -253,10 +323,12 @@ function discoverChangedTestFiles(repoRoot, baseRef) {
     const status = parts[0].trim();
     const rel = parts[parts.length - 1].trim();
     if (!rel || !isTestFile(rel)) continue;
+    const isNew = status.startsWith('A');
     results.set(rel, {
       absPath: path.resolve(repoRoot, rel),
       relPath: rel,
-      isNew: status.startsWith('A'),
+      isNew,
+      addedLines: isNew ? null : getAddedLinesFromDiff(repoRoot, baseRef, rel),
     });
   }
 
@@ -547,11 +619,89 @@ func TestUnknownFlow(t *testing.T) {}
       1,
       '未在 sdd/ 中定义',
     );
+
+    // --changed 增量历史文件回归场景（独立临时 git 仓）
+    const gitRepo = path.join(tmp, 'git-repo');
+    const gitExec = (args) =>
+      execFileSync('git', ['-C', gitRepo, ...args], { stdio: 'ignore' });
+    fs.mkdirSync(gitRepo, { recursive: true });
+    gitExec(['init']);
+    gitExec(['config', 'user.email', 'selftest@example.com']);
+    gitExec(['config', 'user.name', 'SelfTest']);
+
+    const legacyAdapter = path.join(gitRepo, 'tests/legacy/adapters_test.go');
+    const legacyOriginal = `package legacy_test
+import (
+\t"example.com/repo/internal/adapter"
+\t"testing"
+)
+func TestOldStub(t *testing.T) {
+\t_ = adapter.Run
+\t// stale line 1
+\t// stale line 2
+}
+`;
+    writeDeep(legacyAdapter, legacyOriginal);
+    gitExec(['add', '.']);
+    gitExec(['commit', '-m', 'init legacy test']);
+
+    // 场景 8：历史含 internal/ 导入的测试文件仅删除失效行 -> 放行
+    writeDeep(
+      legacyAdapter,
+      `package legacy_test
+import (
+\t"example.com/repo/internal/adapter"
+\t"testing"
+)
+func TestOldStub(t *testing.T) {
+\t_ = adapter.Run
+}
+`,
+    );
+    assertCase(
+      '历史测试文件仅删除失效桩行（--changed 放行）',
+      captureRun(['--changed', '--repo', gitRepo]),
+      0,
+    );
+
+    // 场景 9：历史测试文件新增 internal/ 导入 -> 阻断
+    writeDeep(
+      legacyAdapter,
+      `package legacy_test
+import (
+\t"example.com/repo/internal/adapter"
+\t"example.com/repo/internal/service"
+\t"testing"
+)
+func TestOldStub(t *testing.T) {
+\t_ = adapter.Run
+\t_ = service.Run
+}
+`,
+    );
+    assertCase(
+      '历史测试文件新增 internal/ 导入（--changed 阻断）',
+      captureRun(['--changed', '--repo', gitRepo]),
+      1,
+      '禁止测试导入 internal/ 内部实现包',
+    );
+
+    // 场景 10：历史含 internal/ 导入的测试文件新增 Test 函数 -> 阻断
+    writeDeep(
+      legacyAdapter,
+      `${legacyOriginal}\nfunc TestSmuggledInternal(t *testing.T) {}\n`,
+    );
+    assertCase(
+      '历史含 internal/ 导入的测试文件新增测试用例（--changed 阻断）',
+      captureRun(['--changed', '--repo', gitRepo]),
+      1,
+      '禁止在历史 internal/ 内部测试文件中新增测试用例',
+    );
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 
-  cli.out(`check-flow-tests --self-test: ${failed === 0 ? 'ALL PASSED (7/7)' : `FAILED (${failed})`}\n`);
+  cli.out(`check-flow-tests --self-test: ${failed === 0 ? 'ALL PASSED (10/10)' : `FAILED (${failed})`}\n`);
   return failed === 0;
 }
 

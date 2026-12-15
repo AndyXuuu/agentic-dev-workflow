@@ -43,7 +43,7 @@
 - Do not use database foreign keys or cascading deletes; enforce referential integrity on the write path and handle child records explicitly on delete/archive (aligned with `Enforced by` in `Data Invariants`).
 - Transactions wrap writes only: enforce preconditions via conditional writes, unique keys, or optimistic locking; document transaction boundaries, isolation level, and `lock_timeout`/`statement_timeout`/`idle_in_transaction_session_timeout`.
 - Every lock must specify an owner, acquisition timeout, max hold duration, and release path; migrations and backfills must be batched, interruptible, and replayable, and DDL must never share a transaction with backfill writes.
-- Unreleased migration version numbers may be revised (folding a single change into one migration); once executed in production, migrations are append-only and never rewritten.
+- Pre-launch projects amend a single baseline in place (forbidding `0002+` migrations); post-launch projects freeze the baseline, fold each unshipped change into one incremental migration until production execution, and append forward-only fixes afterward.
 - Indexes must support request-path queries; use keyset pagination rather than large `OFFSET`.
 
 ## DDL

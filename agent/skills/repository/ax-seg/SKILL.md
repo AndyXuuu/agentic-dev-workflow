@@ -1,6 +1,6 @@
 ---
 name: ax-seg
-description: Software Engineering Graph (SEG) queries for indexed repositories to retrieve Requirement -> Criteria -> Test -> Evidence -> Module -> File -> Symbol engineering chains, run pre-change impact analysis, and check delivery readiness. Use strictly for localization and cross-checking rather than as a source of truth; always verify conclusions against source documents and command outputs.
+description: Software Engineering Graph (SEG) queries for indexed repositories to retrieve Requirement → Criteria → Test → Evidence → Module → File → Symbol engineering chains. Use when locating impacted modules/symbols before modifying code or specs or checking delivery readiness; treat strictly as a derived localization index rather than a source of truth and always verify against source docs and command outputs.
 ---
 
 # Software Engineering Graph Queries (`ax-seg`)
