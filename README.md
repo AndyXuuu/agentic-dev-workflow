@@ -67,11 +67,12 @@ agent/
 │   ├── README.md                 # Template index & usage matrix
 │   ├── REQ.md, PRD.md, SDD_SLICE.md, SDD_BOUNDARY.md, SPEC_DOMAIN.md, SDD_MIGRATION.md
 │   ├── DESIGN.md, DATA_MODEL.md, LOGIC_FLOW.md, ORACLE.md, TEST_PLAN.md, FLOW_COVERAGE.md, DELIVERY.md
-│   └── AI_DEV_PLAYBOOK.md, DOMAIN_AGENTS.md, DOMAINS.tsv, OPEN_ISSUES.md, REVIEW_RECORD.md, RULE_FEEDBACK.md, PROJECT_REGISTRY.example.yaml
-├── bin/                          # 9 zero-dependency CLI validators & helpers
+│   └── AI_DEV_PLAYBOOK.md, DOMAIN_AGENTS.md, DOMAINS.tsv, OPEN_ISSUES.md, PRE_COMMIT_HOOK.sh, REVIEW_RECORD.md, RULE_FEEDBACK.md, PROJECT_REGISTRY.example.yaml
+├── bin/                          # 10 zero-dependency CLI validators & helpers
 │   ├── validate-skills.sh        # Validates skills/catalog.tsv & SKILL.md YAML frontmatter
 │   ├── validate-sdd.mjs          # SDD v2 artifact, traceability & G0–G7 gate validator
 │   ├── check-flow-tests.mjs      # Enforces FLOW/ACC black-box test rules (includes --self-test)
+│   ├── guard-sdd-edits.mjs       # Blocks unapproved edits to accepted SDD specs/oracles at pre-commit
 │   ├── new-contract.sh           # Scaffolds an S1 Slice or S2 Boundary contract from templates
 │   ├── queue.mjs                 # Persistent cross-domain work queue (int statuses 0..4)
 │   ├── check-domains.sh          # Verifies multi-domain ownership boundaries
@@ -92,8 +93,11 @@ agent/
 # Verify skill registry and YAML frontmatter (17 skills)
 sh agent/bin/validate-skills.sh
 
-# Run built-in black-box FLOW test verifier self-test (7/7 cases)
+# Run built-in black-box FLOW test verifier self-test (10/10 cases)
 node agent/bin/check-flow-tests.mjs --self-test
+
+# Run built-in SDD accepted-spec guard self-test (6/6 cases)
+node agent/bin/guard-sdd-edits.mjs --self-test
 ```
 
 ### 2. Scaffold & Validate an SDD Contract

@@ -220,8 +220,10 @@ Then invoke `skill: ax-seg` to query blast radius before modifying specs or code
 | `sh agent/bin/validate-skills.sh` | Validate `skills/catalog.tsv` and every `SKILL.md` frontmatter |
 | `node agent/bin/validate-sdd.mjs --all <sdd-dir>` | Validate SDD v2 artifacts, traceability, and G0–G7 gates |
 | `node agent/bin/validate-sdd.mjs --contract <file>` | Validate a single S1/S2 contract file |
-| `node agent/bin/check-flow-tests.mjs --self-test` | Verify black-box FLOW test checker (7 built-in test cases) |
+| `node agent/bin/check-flow-tests.mjs --self-test` | Verify black-box FLOW test checker (10 built-in test cases) |
 | `node agent/bin/check-flow-tests.mjs --changed --repo <dir>` | Check modified tests in a repo for forbidden internal unit tests or missing FLOW anchors |
+| `node agent/bin/guard-sdd-edits.mjs --self-test` | Verify pre-commit guard blocking unapproved edits to accepted SDD specs/oracles (6 built-in test cases) |
+| `cp ~/agentic-dev-workflow/agent/templates/PRE_COMMIT_HOOK.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit` | Install zero-latency Git pre-commit gate for `guard-sdd-edits.mjs` and `check-flow-tests.mjs` |
 | `sh agent/bin/new-contract.sh <S1\|S2> <slug> [dir]` | Scaffold a new S1 Slice or S2 Boundary contract |
 | `node agent/bin/check-projects.mjs <registry.yaml>` | Audit multiple registered repositories for `AGENTS.md` and SDD conformance |
 | `node agent/bin/queue.mjs <init\|enqueue\|list\|claim\|check>` | Manage persistent cross-domain handoff queue |

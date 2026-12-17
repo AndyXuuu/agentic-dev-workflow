@@ -14,6 +14,7 @@
 | Review | Tiered stage review verdict (written to handoff/commit body, not saved to disk) | Pass/block rationale | `REVIEW_RECORD.md` (field template) | Reviewer / Lead / Owner |
 | Issues | Open issue intake (removed on close) | Evidence and fix scope | `OPEN_ISSUES.md` | Lead / Issue Owner |
 | Migration | Legacy SDD migration checklist | Migration steps and acceptance | `SDD_MIGRATION.md` | Lead / Project Owner |
+| Gate | Zero-latency Git `pre-commit` hook template (locks `accepted` specs + blocks `internal/` unit tests) | Deterministic pre-commit gate | `PRE_COMMIT_HOOK.sh` | Project Owner |
 
 Rule: **L2 is the single source of truth for behavior**; L1 owns intent and domain structure; L3/L4 are derived projections and evidence. Resolve conflicts by revising the authoritative layer.
 
